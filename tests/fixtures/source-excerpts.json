@@ -1,0 +1,1658 @@
+{
+  "note": "Public Artificial Analysis page excerpts retrieved 2026-11-29 (America/Los_Angeles); unused properties and styling omitted. Comparison: claude-fable-5-2-vs-gpt-6-2-astra.",
+  "leaderboard": [
+    {
+      "id": "0121d27b-5b8a-4901-8684-80589cc6d40d",
+      "release": {
+        "slug": "jt-35b-flash",
+        "name": "JT-35B-Flash"
+      },
+      "name": "JT-35B-Flash",
+      "shortName": "JT-35B-Flash",
+      "suffix": null,
+      "deprecated": false,
+      "isReasoning": false,
+      "isOpenWeights": false,
+      "paramClass": "small",
+      "priceClass": null,
+      "modelCreatorName": "China Mobile",
+      "modelCreatorColor": "#00b8ea",
+      "modelCreatorLogo": "/img/logos/china-mobile.png",
+      "contextWindowTokens": 256000,
+      "intelligenceIndex": null,
+      "omniscience": null,
+      "scores": {
+        "humanitys-last-exam": 0.0644114921223355,
+        "artificial-analysis-long-context-reasoning": 0.656666666666667,
+        "critpt": 0,
+        "terminalbench-hard": 0.287878787878788,
+        "tau2-bench": 0.991228070175439,
+        "gpqa-diamond": 0.829292929292929,
+        "ifbench": 0.420408163265306
+      },
+      "price1mInputTokens": null,
+      "price1mOutputTokens": null,
+      "cacheHitPrice": null,
+      "cacheWritePrice": null
+    },
+    {
+      "id": "0179b427-93dc-415c-bb4c-f980ddf8d088",
+      "release": {
+        "slug": "qwen3-5-omni-plus",
+        "name": "Qwen3.5 Omni Plus"
+      },
+      "name": "Qwen3.5 Omni Plus",
+      "shortName": "Qwen3.5 Omni Plus",
+      "suffix": null,
+      "deprecated": false,
+      "isReasoning": false,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": "medium",
+      "modelCreatorName": "Alibaba",
+      "modelCreatorColor": "#ff7018",
+      "modelCreatorLogo": "/img/logos/alibaba.svg",
+      "contextWindowTokens": 256000,
+      "intelligenceIndex": null,
+      "omniscience": null,
+      "scores": {
+        "mmmu-pro": 0.705202312138728,
+        "humanitys-last-exam": 0.148748841519926,
+        "artificial-analysis-long-context-reasoning": 0.636666666666667,
+        "critpt": 0.00563265306122449,
+        "terminalbench-hard": 0.212121212121212,
+        "tau2-bench": 0.883040935672515,
+        "gpqa-diamond": 0.826262626262626,
+        "ifbench": 0.51156462585034
+      },
+      "price1mInputTokens": 0.4,
+      "price1mOutputTokens": 4.8,
+      "cacheHitPrice": null,
+      "cacheWritePrice": null,
+      "outputSpeed": 64.6252647808831,
+      "timeToFirstToken": 2.85833168177011,
+      "timeToFirstAnswerToken": 2.85833168177011
+    },
+    {
+      "id": "018c60e8-e908-431a-ba57-c840b1df3987",
+      "release": {
+        "slug": "nova-2-0-omni",
+        "name": "Nova 2.0 Omni"
+      },
+      "name": "Nova 2.0 Omni (Medium)",
+      "shortName": "Nova 2.0 Omni (medium)",
+      "suffix": "Medium",
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": null,
+      "modelCreatorName": "Amazon",
+      "modelCreatorColor": "#FF9900",
+      "modelCreatorLogo": "/img/logos/aws.svg",
+      "contextWindowTokens": 1000000,
+      "intelligenceIndex": null,
+      "omniscience": null,
+      "scores": {
+        "mmmu-pro": 0.619075144508671,
+        "humanitys-last-exam": 0.0695088044485635,
+        "artificial-analysis-long-context-reasoning": 0.596666666666667,
+        "critpt": 0,
+        "terminalbench-hard": 0.0454545454545455,
+        "tau2-bench": 0.804093567251462,
+        "gpqa-diamond": 0.759595959595959,
+        "ifbench": 0.661904761904762,
+        "livecodebench": 0.66031746031746,
+        "aime-2025": 0.896666666666667
+      },
+      "price1mInputTokens": null,
+      "price1mOutputTokens": null,
+      "cacheHitPrice": null,
+      "cacheWritePrice": null
+    },
+    {
+      "id": "021b1b31-d2fc-4653-ab74-c10bd2f41c8e",
+      "release": {
+        "slug": "qwen3-5-122b-a10b",
+        "name": "Qwen3.5 122B A10B"
+      },
+      "name": "Qwen3.5 122B A10B (Non-reasoning)",
+      "shortName": "Qwen3.5 122B A10B (non-reasoning)",
+      "suffix": "Non-reasoning",
+      "deprecated": false,
+      "isReasoning": false,
+      "isOpenWeights": true,
+      "paramClass": "medium",
+      "priceClass": "medium",
+      "modelCreatorName": "Alibaba",
+      "modelCreatorColor": "#ff7018",
+      "modelCreatorLogo": "/img/logos/alibaba.svg",
+      "contextWindowTokens": 262144,
+      "intelligenceIndex": null,
+      "omniscience": null,
+      "scores": {
+        "gdpval-aa-normalized": 715.62,
+        "mmmu-pro": 0.702890173410405,
+        "humanitys-last-exam": 0.159406858202039,
+        "artificial-analysis-long-context-reasoning": 0.613333333333333,
+        "critpt": 0.00857142857142857,
+        "terminalbench-hard": 0.295454545454545,
+        "terminalbench-2-1": 0.471910112359551,
+        "tau2-bench": 0.845029239766082,
+        "gpqa-diamond": 0.827272727272727,
+        "ifbench": 0.508163265306122,
+        "tau3-banking": 0.103092783505155
+      },
+      "price1mInputTokens": 0.4,
+      "price1mOutputTokens": 3.2,
+      "cacheHitPrice": null,
+      "cacheWritePrice": null,
+      "outputSpeed": 104.353664443078,
+      "timeToFirstToken": 4.41697836118125,
+      "timeToFirstAnswerToken": 4.41697836118125
+    },
+    {
+      "id": "025ec6b6-df4a-449f-9a03-24e4388d6863",
+      "release": {
+        "slug": "gemma-4-12b",
+        "name": "Gemma 4 12B"
+      },
+      "name": "Gemma 4 12B (Non-reasoning)",
+      "shortName": "Gemma 4 12B (non-reasoning)",
+      "suffix": "Non-reasoning",
+      "deprecated": false,
+      "isReasoning": false,
+      "isOpenWeights": true,
+      "paramClass": "small",
+      "priceClass": null,
+      "modelCreatorName": "Google",
+      "modelCreatorColor": "#34A853",
+      "modelCreatorLogo": "/img/logos/google.svg",
+      "contextWindowTokens": 262144,
+      "intelligenceIndex": null,
+      "omniscience": null,
+      "scores": {
+        "mmmu-pro": 0.619653179190751,
+        "humanitys-last-exam": 0.0634847080630213,
+        "artificial-analysis-long-context-reasoning": 0.35,
+        "critpt": 0,
+        "terminalbench-hard": 0.113636363636364,
+        "tau2-bench": 0.318713450292398,
+        "gpqa-diamond": 0.660606060606061,
+        "ifbench": 0.451700680272109
+      },
+      "price1mInputTokens": null,
+      "price1mOutputTokens": null,
+      "cacheHitPrice": null,
+      "cacheWritePrice": null
+    },
+    {
+      "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
+      "release": {
+        "slug": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5"
+      },
+      "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+      "shortName": "Claude Sonnet 5.5 (medium)",
+      "suffix": "Medium, Default Fallback",
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": "high",
+      "modelCreatorName": "Anthropic",
+      "modelCreatorColor": "#cc785c",
+      "modelCreatorLogo": "/img/logos/anthropic.svg",
+      "contextWindowTokens": 1000000,
+      "intelligenceIndex": 30.8700572653482,
+      "omniscience": 18.633333333333333,
+      "scores": {
+        "aa-briefcase": 1435.93,
+        "omniscience-accuracy": 0.45766666666666667,
+        "omniscience-non-hallucination": 0.49969268592501537,
+        "automationbench-aa": 0.5490962996121462,
+        "terminal-bench-science": 0.161904761904762,
+        "frontiercode-2-0": 0.109708080808081,
+        "hle-diamond": 0.238,
+        "gdp-pdf": 0.202,
+        "terminalbench-4-1": 0.303030303030303,
+        "critpt-v2-hard": 0.335,
+        "gdpval-aa-normalized": 1325.86,
+        "mlcr-aa": 0.177777777777778,
+        "frontiercode": 0.293075666666667,
+        "humanitys-last-exam": 0.39805375347544,
+        "artificial-analysis-long-context-reasoning": 0.763333333333333,
+        "scicode": 0.528935185185185,
+        "critpt": 0.168571428571429,
+        "terminalbench-4-0": 0.297979797979798
+      },
+      "intelligenceIndexCostPerTask": 0.7806560352024481,
+      "intelligenceIndexTimePerTask": 220.57469942899513,
+      "price1mInputTokens": 2,
+      "price1mOutputTokens": 10,
+      "cacheHitPrice": 0.1,
+      "cacheWritePrice": 2.5,
+      "outputSpeed": 139.389942970538,
+      "timeToFirstToken": 4.61550727127533,
+      "timeToFirstAnswerToken": 4.61550727127533
+    },
+    {
+      "id": "04781a0e-40f0-4e2a-a4e5-18e389364a79",
+      "release": {
+        "slug": "gemma-3-270m",
+        "name": "Gemma 3 270M"
+      },
+      "name": "Gemma 3 270M",
+      "shortName": "Gemma 3 270M",
+      "suffix": null,
+      "deprecated": false,
+      "isReasoning": false,
+      "isOpenWeights": true,
+      "paramClass": "tiny",
+      "priceClass": null,
+      "modelCreatorName": "Google",
+      "modelCreatorColor": "#34A853",
+      "modelCreatorLogo": "/img/logos/google.svg",
+      "contextWindowTokens": 32000,
+      "intelligenceIndex": null,
+      "omniscience": null,
+      "scores": {
+        "humanitys-last-exam": 0.036144578313253,
+        "artificial-analysis-long-context-reasoning": 0,
+        "critpt": 0,
+        "terminalbench-hard": 0,
+        "tau2-bench": 0.0906432748538012,
+        "gpqa-diamond": 0.224242424242424,
+        "ifbench": 0.12108843537415,
+        "livecodebench": 0.00317460317460317,
+        "aime-2025": 0.0233333333333333
+      },
+      "price1mInputTokens": null,
+      "price1mOutputTokens": null,
+      "cacheHitPrice": null,
+      "cacheWritePrice": null
+    },
+    {
+      "id": "08242385-ee91-4de6-be7f-271a6d9780ce",
+      "release": {
+        "slug": "apodex-1-1",
+        "name": "Apodex 1.1"
+      },
+      "name": "Apodex 1.1",
+      "shortName": "Apodex 1.1",
+      "suffix": null,
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": "medium",
+      "modelCreatorName": "Apodex",
+      "modelCreatorColor": "#0FD9D2",
+      "modelCreatorLogo": "/img/logos/apodex.svg",
+      "contextWindowTokens": 256000,
+      "intelligenceIndex": 13.7217935132339,
+      "omniscience": -27.866666666666667,
+      "scores": {
+        "aa-briefcase": 1014.39,
+        "omniscience-accuracy": 0.2816666666666667,
+        "omniscience-non-hallucination": 0.21995359628770306,
+        "automationbench-aa": 0.28197929106327146,
+        "terminal-bench-science": 0.00476190476190476,
+        "frontiercode-2-0": 0.0693335858585859,
+        "hle-diamond": 0.116,
+        "gdp-pdf": 0.112,
+        "terminalbench-4-1": 0.00505050505050505,
+        "critpt-v2-hard": 0.17,
+        "gdpval-aa-normalized": 1194.32,
+        "mmmu-pro": 0.791907514450867,
+        "humanitys-last-exam": 0.340593141797961,
+        "artificial-analysis-long-context-reasoning": 0.793333333333333,
+        "scicode": 0.454861111111111,
+        "critpt": 0.0457142857142857,
+        "terminalbench-2-1": 0.696629213483146,
+        "terminalbench-4-0": 0,
+        "gpqa-diamond": 0.863636363636364,
+        "tau3-banking": 0.251546391752577,
+        "apex-agents-aa": 0.311946902654867
+      },
+      "intelligenceIndexCostPerTask": 0.764236100822604,
+      "intelligenceIndexTimePerTask": 799.0854867342589,
+      "price1mInputTokens": 0.3,
+      "price1mOutputTokens": 3,
+      "cacheHitPrice": 0.03,
+      "cacheWritePrice": null,
+      "outputSpeed": 144.597644668062,
+      "timeToFirstToken": 1.95464250924374,
+      "timeToFirstAnswerToken": 17.5914720693167
+    },
+    {
+      "id": "093b9df2-ebee-4309-943f-5a7e88360adf",
+      "release": {
+        "slug": "gemini-3-5-flash-lite",
+        "name": "Gemini 3.5 Flash-Lite"
+      },
+      "name": "Gemini 3.5 Flash-Lite",
+      "shortName": "Gemini 3.5 Flash-Lite",
+      "suffix": null,
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": "medium",
+      "modelCreatorName": "Google",
+      "modelCreatorColor": "#34A853",
+      "modelCreatorLogo": "/img/logos/google.svg",
+      "contextWindowTokens": 1000000,
+      "intelligenceIndex": 11.6563462044212,
+      "omniscience": 6.866666666666666,
+      "scores": {
+        "aa-briefcase": 654.03,
+        "omniscience-accuracy": 0.265,
+        "omniscience-non-hallucination": 0.7328798185941043,
+        "automationbench-aa": 0.25011270511840955,
+        "terminal-bench-science": 0,
+        "frontiercode-2-0": 0.0602982323232323,
+        "hle-diamond": 0.099,
+        "gdp-pdf": 0.136,
+        "terminalbench-4-1": 0.0101010101010101,
+        "critpt-v2-hard": 0.035,
+        "harvey-lab-aa": 0,
+        "enterprise-ops-gym-aa": 0.423455684870188,
+        "gdpval-aa-normalized": 994.62,
+        "mlcr-aa": 0.105555555555556,
+        "mmmu-pro": 0.790173410404624,
+        "humanitys-last-exam": 0.188137164040778,
+        "artificial-analysis-long-context-reasoning": 0.76,
+        "scicode": 0.413194444444444,
+        "critpt": 0,
+        "terminalbench-2-1": 0.535580524344569,
+        "terminalbench-4-0": 0.0101010101010101,
+        "gpqa-diamond": 0.838383838383838,
+        "tau3-banking": 0.175257731958763
+      },
+      "intelligenceIndexCostPerTask": 0.6929018557975878,
+      "intelligenceIndexTimePerTask": 90.52353195087825,
+      "price1mInputTokens": 0.3,
+      "price1mOutputTokens": 2.5,
+      "cacheHitPrice": 0.03,
+      "cacheWritePrice": null,
+      "outputSpeed": 334.727220496311,
+      "timeToFirstToken": 4.38264585727223,
+      "timeToFirstAnswerToken": 4.38264585727223
+    },
+    {
+      "id": "094ea3e3-ce41-419e-8bd1-723389663158",
+      "release": {
+        "slug": "step-5-preview",
+        "name": "Step 5 Preview"
+      },
+      "name": "Step 5 Preview",
+      "shortName": "Step 5 Preview",
+      "suffix": null,
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "paramClass": "large",
+      "priceClass": "medium",
+      "modelCreatorName": "StepFun",
+      "modelCreatorColor": "#00F5E7",
+      "modelCreatorLogo": "/img/logos/stepfun.svg",
+      "contextWindowTokens": 1000000,
+      "intelligenceIndex": 28.5161663448339,
+      "omniscience": 16.433333333333334,
+      "scores": {
+        "aa-briefcase": 1421.07,
+        "omniscience-accuracy": 0.3636666666666667,
+        "omniscience-non-hallucination": 0.6867469879518072,
+        "automationbench-aa": 0.5095659419096288,
+        "terminal-bench-science": 0.0238095238095238,
+        "frontiercode-2-0": 0.115833585858586,
+        "hle-diamond": 0.243,
+        "gdp-pdf": 0.148,
+        "terminalbench-4-1": 0.338383838383838,
+        "critpt-v2-hard": 0.325,
+        "aa-analyst-agent": 0.35,
+        "enterprise-ops-gym-aa": 0.4717994628469114,
+        "gdpval-aa-normalized": 1590.99,
+        "aa-3d": 859.1221,
+        "code2video-aa": 820.57,
+        "itbench-aa": 0.555555555555556,
+        "mlcr-aa": 0.183333333333333,
+        "mmmu-pro": 0.763583815028902,
+        "frontiercode": 0.384270666666667,
+        "mka": 0.2757875766102023,
+        "humanitys-last-exam": 0.464782205746061,
+        "artificial-analysis-long-context-reasoning": 0.883333333333333,
+        "scicode": 0.58912037037037,
+        "critpt": 0.208571428571429,
+        "terminalbench-4-0": 0.333333333333333,
+        "apex-agents-aa": 0.379793510324484
+      },
+      "intelligenceIndexCostPerTask": 3.9375867636287922,
+      "intelligenceIndexTimePerTask": 1370.5088841908432,
+      "price1mInputTokens": 1,
+      "price1mOutputTokens": 2.7,
+      "cacheHitPrice": 0.1,
+      "cacheWritePrice": null,
+      "outputSpeed": 82.7961635496972,
+      "timeToFirstToken": 21.0714849477795,
+      "timeToFirstAnswerToken": 56.1556773033469
+    },
+    {
+      "id": "0985ada8-2ed8-404d-bd8b-7357666ce40f",
+      "release": {
+        "slug": "qwen3-5-2b",
+        "name": "Qwen3.5 2B"
+      },
+      "name": "Qwen3.5 2B (Non-reasoning)",
+      "shortName": "Qwen3.5 2B (non-reasoning)",
+      "suffix": "Non-reasoning",
+      "deprecated": false,
+      "isReasoning": false,
+      "isOpenWeights": true,
+      "paramClass": "tiny",
+      "priceClass": null,
+      "modelCreatorName": "Alibaba",
+      "modelCreatorColor": "#ff7018",
+      "modelCreatorLogo": "/img/logos/alibaba.svg",
+      "contextWindowTokens": 262144,
+      "intelligenceIndex": null,
+      "omniscience": null,
+      "scores": {
+        "gdpval-aa-normalized": -359.71,
+        "mmmu-pro": 0.426589595375723,
+        "humanitys-last-exam": 0.0495829471733086,
+        "artificial-analysis-long-context-reasoning": 0.14,
+        "critpt": 0,
+        "terminalbench-hard": 0.0378787878787879,
+        "terminalbench-2-1": 0,
+        "tau2-bench": 0.815789473684211,
+        "gpqa-diamond": 0.438383838383838,
+        "ifbench": 0.291156462585034
+      },
+      "price1mInputTokens": null,
+      "price1mOutputTokens": null,
+      "cacheHitPrice": null,
+      "cacheWritePrice": null
+    },
+    {
+      "id": "09fea5f5-7217-452d-b693-fcca01e07bdf",
+      "release": {
+        "slug": "gemini-4-neon",
+        "name": "Gemini 4 Neon"
+      },
+      "name": "Gemini 4 Neon (Low)",
+      "shortName": "Gemini 4 Neon (low)",
+      "suffix": "Low",
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": "high",
+      "modelCreatorName": "Google",
+      "modelCreatorColor": "#34A853",
+      "modelCreatorLogo": "/img/logos/google.svg",
+      "contextWindowTokens": 1000000,
+      "intelligenceIndex": 44.0831506204565,
+      "omniscience": 48.5,
+      "scores": {
+        "aa-briefcase": 1295.57,
+        "omniscience-accuracy": 0.5663333333333334,
+        "omniscience-non-hallucination": 0.8124519600307456,
+        "automationbench-aa": 0.7599496719970632,
+        "terminal-bench-science": 0.271428571428571,
+        "frontiercode-2-0": 0.269490151515151,
+        "hle-diamond": 0.542,
+        "gdp-pdf": 0.314,
+        "terminalbench-4-1": 0.328282828282828,
+        "critpt-v2-hard": 0.62,
+        "mlcr-aa": 0.261111111111111,
+        "mka": 0.43350291001177554,
+        "frontierphysics": 0.058203251351913364,
+        "terminalbench-4-0": 0.328282828282828
+      },
+      "intelligenceIndexCostPerTask": 0.8818959310856311,
+      "intelligenceIndexTimePerTask": 223.7666529848401,
+      "price1mInputTokens": 3,
+      "price1mOutputTokens": 15,
+      "cacheHitPrice": 0.15,
+      "cacheWritePrice": 3,
+      "outputSpeed": 97.0914611999215,
+      "timeToFirstToken": 17.0192164559964,
+      "timeToFirstAnswerToken": 17.0192164559964
+    },
+    {
+      "id": "0b226b82-1462-4860-bf1a-f8aed7024791",
+      "release": {
+        "slug": "qwen3-omni-30b-a3b-instruct",
+        "name": "Qwen3 Omni 30B A3B Instruct"
+      },
+      "name": "Qwen3 Omni 30B A3B Instruct",
+      "shortName": "Qwen3 Omni 30B A3B",
+      "suffix": null,
+      "deprecated": false,
+      "isReasoning": false,
+      "isOpenWeights": true,
+      "paramClass": "small",
+      "priceClass": "medium",
+      "modelCreatorName": "Alibaba",
+      "modelCreatorColor": "#ff7018",
+      "modelCreatorLogo": "/img/logos/alibaba.svg",
+      "contextWindowTokens": 65536,
+      "intelligenceIndex": null,
+      "omniscience": null,
+      "scores": {
+        "mmmu-pro": 0.554913294797688,
+        "humanitys-last-exam": 0.046339202965709,
+        "artificial-analysis-long-context-reasoning": 0,
+        "critpt": 0,
+        "terminalbench-hard": 0.0151515151515152,
+        "tau2-bench": 0.16374269005848,
+        "gpqa-diamond": 0.62020202020202,
+        "ifbench": 0.31156462585034,
+        "livecodebench": 0.422222222222222,
+        "aime-2025": 0.523333333333333
+      },
+      "price1mInputTokens": 0.25,
+      "price1mOutputTokens": 0.97,
+      "cacheHitPrice": null,
+      "cacheWritePrice": null,
+      "outputSpeed": 74.4095854962711,
+      "timeToFirstToken": 1.27041590125321,
+      "timeToFirstAnswerToken": 1.27041590125321
+    },
+    {
+      "id": "0c64b008-20c3-408d-bd68-15136df8cd2c",
+      "release": {
+        "slug": "granite-4-2-3b",
+        "name": "Granite 4.2 3B"
+      },
+      "name": "Granite 4.2 3B",
+      "shortName": "Granite 4.2 3B",
+      "suffix": null,
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "paramClass": "tiny",
+      "priceClass": null,
+      "modelCreatorName": "IBM",
+      "modelCreatorColor": "#0f62fe",
+      "modelCreatorLogo": "/img/logos/ibm.svg",
+      "contextWindowTokens": 131072,
+      "intelligenceIndex": null,
+      "omniscience": -18.333333333333332,
+      "scores": {
+        "aa-briefcase": 100.33,
+        "omniscience-accuracy": 0.092,
+        "omniscience-non-hallucination": 0.6967694566813509,
+        "automationbench-aa": 0.003767979122295127,
+        "terminal-bench-science": 0,
+        "hle-diamond": 0.029,
+        "gdp-pdf": 0.002,
+        "terminalbench-4-1": 0,
+        "critpt-v2-hard": 0,
+        "gdpval-aa-normalized": 208.93,
+        "humanitys-last-exam": 0.0662650602409639,
+        "artificial-analysis-long-context-reasoning": 0.243333333333333,
+        "scicode": 0.253472222222222,
+        "critpt": 0,
+        "terminalbench-2-1": 0.138576779026217,
+        "terminalbench-4-0": 0,
+        "gpqa-diamond": 0.558585858585859,
+        "tau3-banking": 0.0556701030927835
+      },
+      "price1mInputTokens": null,
+      "price1mOutputTokens": null,
+      "cacheHitPrice": null,
+      "cacheWritePrice": null
+    },
+    {
+      "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
+      "release": {
+        "slug": "claude-fable-5-2",
+        "name": "Claude Fable 5.2"
+      },
+      "name": "Claude Fable 5.2 (Medium, Default Fallback)",
+      "shortName": "Claude Fable 5.2 (medium)",
+      "suffix": "Medium, Default Fallback",
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": "high",
+      "modelCreatorName": "Anthropic",
+      "modelCreatorColor": "#cc785c",
+      "modelCreatorLogo": "/img/logos/anthropic.svg",
+      "contextWindowTokens": 1000000,
+      "intelligenceIndex": 56.3220356596468,
+      "omniscience": 63.5,
+      "scores": {
+        "aa-briefcase": 1623.17,
+        "omniscience-accuracy": 0.7696666666666667,
+        "omniscience-non-hallucination": 0.41534008683068013,
+        "automationbench-aa": 0.6882266338432704,
+        "terminal-bench-science": 0.604761904761905,
+        "frontiercode-2-0": 0.412984090909091,
+        "hle-diamond": 0.663,
+        "gdp-pdf": 0.238,
+        "terminalbench-4-1": 0.545454545454545,
+        "critpt-v2-hard": 0.615,
+        "harvey-lab-aa": 0.06388888888888888,
+        "gdpval-aa-normalized": 1590.56,
+        "frontiercode": 0.640310666666667,
+        "healthbench": 0.6024901059725118,
+        "healthbench-professional": 0.6704790811200546,
+        "humanitys-last-exam": 0.619091751621872,
+        "artificial-analysis-long-context-reasoning": 0.8,
+        "scicode": 0.597222222222222,
+        "critpt": 0.308571428571429,
+        "terminalbench-4-0": 0.55050505050505
+      },
+      "intelligenceIndexCostPerTask": 3.8026050641787634,
+      "intelligenceIndexTimePerTask": 392.8138285814381,
+      "price1mInputTokens": 8,
+      "price1mOutputTokens": 40,
+      "cacheHitPrice": 0.2,
+      "cacheWritePrice": 10,
+      "outputSpeed": 109.799020854216,
+      "timeToFirstToken": 11.5127987150734,
+      "timeToFirstAnswerToken": 11.5127987150734
+    },
+    {
+      "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+      "release": {
+        "slug": "ernie-5-5-flash",
+        "name": "ERNIE 5.5 Flash Preview"
+      },
+      "name": "ERNIE 5.5 Flash Preview",
+      "shortName": "ERNIE 5.5 Flash Preview",
+      "suffix": null,
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "paramClass": "large",
+      "priceClass": "medium",
+      "modelCreatorName": "Baidu",
+      "modelCreatorColor": "#2436d8",
+      "modelCreatorLogo": "/img/logos/baidu.svg",
+      "contextWindowTokens": 1024000,
+      "intelligenceIndex": 31.2872256906399,
+      "omniscience": 5.8,
+      "scores": {
+        "aa-briefcase": 1474.34,
+        "omniscience-accuracy": 0.3403333333333333,
+        "omniscience-non-hallucination": 0.5720060636685195,
+        "automationbench-aa": 0.7060590744594604,
+        "terminal-bench-science": 0.133333333333333,
+        "frontiercode-2-0": 0.226090909090909,
+        "hle-diamond": 0.225,
+        "gdp-pdf": 0.092,
+        "terminalbench-4-1": 0.303030303030303,
+        "critpt-v2-hard": 0.305,
+        "harvey-lab-aa": 0.03888888888888889,
+        "gdpval-aa-normalized": 1686.92,
+        "itbench-aa": 0.475047080979284,
+        "terminalbench-4-0": 0.303030303030303
+      },
+      "intelligenceIndexCostPerTask": 1.1432145028859018,
+      "intelligenceIndexTimePerTask": 742.8851989529537,
+      "price1mInputTokens": 0.28,
+      "price1mOutputTokens": 1.13,
+      "cacheHitPrice": 0.028,
+      "cacheWritePrice": null,
+      "outputSpeed": 185.616728858177,
+      "timeToFirstToken": 5.34719240974351,
+      "timeToFirstAnswerToken": 12.0275867580678
+    },
+    {
+      "id": "0d3c777f-6817-42d7-9bb9-223314bc5a57",
+      "release": {
+        "slug": "gpt-6-1-terra",
+        "name": "GPT-6.1 Terra"
+      },
+      "name": "GPT-6.1 Terra (Non-reasoning)",
+      "shortName": "GPT-6.1 Terra (non-reasoning)",
+      "suffix": "Non-reasoning",
+      "deprecated": false,
+      "isReasoning": false,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": "medium",
+      "modelCreatorName": "OpenAI",
+      "modelCreatorColor": "#1f1f1f",
+      "modelCreatorLogo": "/img/logos/openai.svg",
+      "contextWindowTokens": 1000000,
+      "intelligenceIndex": 30.465393816852,
+      "omniscience": -4.966666666666667,
+      "scores": {
+        "aa-briefcase": 1223.9,
+        "omniscience-accuracy": 0.4073333333333333,
+        "omniscience-non-hallucination": 0.22890888638920137,
+        "automationbench-aa": 0.5104424383087566,
+        "terminal-bench-science": 0.242857142857143,
+        "frontiercode-2-0": 0.333510606060606,
+        "hle-diamond": 0.145,
+        "gdp-pdf": 0.232,
+        "terminalbench-4-1": 0.262626262626263,
+        "critpt-v2-hard": 0.335,
+        "gdpval-aa-normalized": 1286.33,
+        "mmmu-pro": 0.760115606936416,
+        "frontiercode": 0.410295,
+        "humanitys-last-exam": 0.211306765523633,
+        "artificial-analysis-long-context-reasoning": 0.676666666666667,
+        "scicode": 0.478009259259259,
+        "critpt": 0.0485714285714286,
+        "terminalbench-4-0": 0.267676767676768
+      },
+      "intelligenceIndexCostPerTask": 0.22589585897456366,
+      "intelligenceIndexTimePerTask": 155.1518204369461,
+      "price1mInputTokens": 1,
+      "price1mOutputTokens": 5,
+      "cacheHitPrice": 0.05,
+      "cacheWritePrice": 1.25,
+      "outputSpeed": 61.1532003756112,
+      "timeToFirstToken": 2.16695723308457,
+      "timeToFirstAnswerToken": 2.16695723308457
+    },
+    {
+      "id": "0d3eaafd-54ed-4f78-bdd7-05a2db883986",
+      "release": {
+        "slug": "gemini-4-carbon",
+        "name": "Gemini 4 Carbon"
+      },
+      "name": "Gemini 4 Carbon (Medium)",
+      "shortName": "Gemini 4 Carbon (medium)",
+      "suffix": "Medium",
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": "high",
+      "modelCreatorName": "Google",
+      "modelCreatorColor": "#34A853",
+      "modelCreatorLogo": "/img/logos/google.svg",
+      "contextWindowTokens": 1000000,
+      "intelligenceIndex": 58.3597925032889,
+      "omniscience": 46.766666666666666,
+      "scores": {
+        "aa-briefcase": 1601.74,
+        "omniscience-accuracy": 0.48933333333333334,
+        "omniscience-non-hallucination": 0.9575718015665796,
+        "automationbench-aa": 0.7759585317030244,
+        "terminal-bench-science": 0.623809523809524,
+        "frontiercode-2-0": 0.394523232323232,
+        "hle-diamond": 0.674,
+        "gdp-pdf": 0.296,
+        "terminalbench-4-1": 0.616161616161616,
+        "critpt-v2-hard": 0.69,
+        "mlcr-aa": 0.183333333333333,
+        "mmmu-pro": 0.892485549132948,
+        "terminalbench-4-0": 0.606060606060606
+      },
+      "intelligenceIndexCostPerTask": 6.585776867225546,
+      "intelligenceIndexTimePerTask": 1621.604949033212,
+      "price1mInputTokens": 4,
+      "price1mOutputTokens": 20,
+      "cacheHitPrice": 0.2,
+      "cacheWritePrice": 4,
+      "outputSpeed": 63.525025315,
+      "timeToFirstToken": 34.1617756152431,
+      "timeToFirstAnswerToken": 34.1617756152431
+    },
+    {
+      "id": "0d94dc87-12c8-4d4a-8d99-804ce3f17bc2",
+      "release": {
+        "slug": "nova-2-0-pro-preview",
+        "name": "Nova 2.0 Pro Preview"
+      },
+      "name": "Nova 2.0 Pro Preview (Medium)",
+      "shortName": "Nova 2.0 Pro Preview (medium)",
+      "suffix": "Medium",
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": false,
+      "paramClass": null,
+      "priceClass": "high",
+      "modelCreatorName": "Amazon",
+      "modelCreatorColor": "#FF9900",
+      "modelCreatorLogo": "/img/logos/aws.svg",
+      "contextWindowTokens": 256000,
+      "intelligenceIndex": null,
+      "omniscience": null,
+      "scores": {
+        "gdpval-aa-normalized": 476.51,
+        "mmmu-pro": 0.645086705202312,
+        "humanitys-last-exam": 0.0940685820203892,
+        "artificial-analysis-long-context-reasoning": 0.64,
+        "critpt": 0,
+        "terminalbench-hard": 0.242424242424242,
+        "terminalbench-2-1": 0.295880149812734,
+        "tau2-bench": 0.926900584795322,
+        "gpqa-diamond": 0.784848484848485,
+        "ifbench": 0.790476190476191,
+        "livecodebench": 0.73015873015873,
+        "aime-2025": 0.89
+      },
+      "price1mInputTokens": 1.25,
+      "price1mOutputTokens": 10,
+      "cacheHitPrice": 0.312,
+      "cacheWritePrice": null,
+      "outputSpeed": 100.792799627235,
+      "timeToFirstToken": 13.8747527367797,
+      "timeToFirstAnswerToken": 13.8747527367797
+    },
+    {
+      "id": "0de09623-2b1a-4c8d-86ef-7f5245d4e24b",
+      "release": {
+        "slug": "inkling",
+        "name": "Inkling"
+      },
+      "name": "Inkling (Xhigh)",
+      "shortName": "Inkling (xhigh)",
+      "suffix": "Xhigh",
+      "deprecated": false,
+      "isReasoning": true,
+      "isOpenWeights": true,
+      "paramClass": "large",
+      "priceClass": "medium",
+      "modelCreatorName": "Thinking Machines",
+      "modelCreatorColor": "#676767",
+      "modelCreatorLogo": "/img/logos/thinking-machines.svg",
+      "contextWindowTokens": 1000000,
+      "intelligenceIndex": 12.5286749220451,
+      "omniscience": -1.5,
+      "scores": {
+        "aa-briefcase": 833.56,
+        "omniscience-accuracy": 0.393,
+        "omniscience-non-hallucination": 0.3278418451400329,
+        "automationbench-aa": 0.04984889684475201,
+        "terminal-bench-science": 0,
+        "frontiercode-2-0": 0.0392487373737374,
+        "hle-diamond": 0.106,
+        "gdp-pdf": 0.128,
+        "terminalbench-4-1": 0.0151515151515152,
+        "critpt-v2-hard": 0.18,
+        "aa-analyst-agent": 0.2375,
+        "harvey-lab-aa": 0,
+        "enterprise-ops-gym-aa": 0.37958818263205013,
+        "gdpval-aa-normalized": 1080.53,
+        "aa-3d": 591.353,
+        "code2video-aa": 466.99,
+        "mlcr-aa": 0.0611111111111111,
+        "mmmu-pro": 0.734682080924856,
+        "frontiercode": 0.158388333333333,
+        "humanitys-last-exam": 0.318813716404078,
+        "artificial-analysis-long-context-reasoning": 0.773333333333333,
+        "scicode": 0.469907407407407,
+        "critpt": 0.0542857142857143,
+        "terminalbench-2-1": 0.550561797752809,
+        "terminalbench-4-0": 0.0101010101010101,
+        "gpqa-diamond": 0.871717171717172,
+        "tau3-banking": 0.290721649484536
+      },
+      "intelligenceIndexCostPerTask": 1.3519575079737436,
+      "intelligenceIndexTimePerTask": 543.9836253080481,
+      "price1mInputTokens": 1,
+      "price1mOutputTokens": 4.05,
+      "cacheHitPrice": 0.17,
+      "cacheWritePrice": null,
+      "outputSpeed": 94.2228201954592,
+      "timeToFirstToken": 1.79415966222,
+      "timeToFirstAnswerToken": 16.1791804424825
+    }
+  ],
+  "releases": [
+    {
+      "slug": "glm-4-5v",
+      "name": "GLM-4.5V",
+      "creator": {
+        "slug": "zai",
+        "name": "Z AI",
+        "logo": "/img/logos/zai.svg"
+      },
+      "releaseDate": "2025-08-11",
+      "modelCount": 2,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 64000,
+      "isOpenWeights": true,
+      "acceptsImages": true,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": [
+        "novita"
+      ]
+    },
+    {
+      "slug": "gemini-3-5-flash",
+      "name": "Gemini 3.5 Flash",
+      "creator": {
+        "slug": "google",
+        "name": "Google",
+        "logo": "/img/logos/google.svg"
+      },
+      "releaseDate": "2026-05-19",
+      "modelCount": 3,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 1000000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": true,
+      "acceptsAudio": true,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": [
+        "google"
+      ]
+    },
+    {
+      "slug": "mimo-v2-5-pro",
+      "name": "MiMo-V2.5-Pro",
+      "creator": {
+        "slug": "xiaomi",
+        "name": "Xiaomi",
+        "logo": "/img/logos/xiaomi.svg"
+      },
+      "releaseDate": "2026-04-22",
+      "modelCount": 2,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 1000000,
+      "isOpenWeights": true,
+      "acceptsImages": false,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": [
+        "gmi"
+      ]
+    },
+    {
+      "slug": "jt-35b-flash",
+      "name": "JT-35B-Flash",
+      "creator": {
+        "slug": "china-mobile",
+        "name": "China Mobile",
+        "logo": "/img/logos/china-mobile.png"
+      },
+      "releaseDate": "2026-05-14",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 256000,
+      "isOpenWeights": false,
+      "acceptsImages": false,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": false,
+      "strengths": [],
+      "hostSlugs": []
+    },
+    {
+      "slug": "gpt-6-sol",
+      "name": "GPT-6 Sol",
+      "creator": {
+        "slug": "openai",
+        "name": "OpenAI",
+        "logo": "/img/logos/openai.svg"
+      },
+      "releaseDate": "2026-09-22",
+      "modelCount": 6,
+      "intelligenceIndex": 44.1049959799214,
+      "intelligenceRange": null,
+      "costPerTaskRange": {
+        "min": 2.465800491412395,
+        "max": 2.465800491412395
+      },
+      "contextWindowTokens": 1050000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": [
+        "openai",
+        "azure"
+      ]
+    },
+    {
+      "slug": "mercury-2",
+      "name": "Mercury 2",
+      "creator": {
+        "slug": "inception",
+        "name": "Inception",
+        "logo": "/img/logos/inceptionlabs.svg"
+      },
+      "releaseDate": "2026-02-20",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 128000,
+      "isOpenWeights": false,
+      "acceptsImages": false,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": [
+        "inception"
+      ]
+    },
+    {
+      "slug": "qwen3-5-omni-plus",
+      "name": "Qwen3.5 Omni Plus",
+      "creator": {
+        "slug": "alibaba",
+        "name": "Alibaba",
+        "logo": "/img/logos/alibaba.svg"
+      },
+      "releaseDate": "2026-03-30",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 256000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": true,
+      "acceptsAudio": true,
+      "isDeprecated": false,
+      "strengths": [],
+      "hostSlugs": [
+        "alibaba_cloud"
+      ]
+    },
+    {
+      "slug": "nova-2-0-omni",
+      "name": "Nova 2.0 Omni",
+      "creator": {
+        "slug": "aws",
+        "name": "Amazon",
+        "logo": "/img/logos/aws.svg"
+      },
+      "releaseDate": "2025-11-26",
+      "modelCount": 3,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 1000000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": false,
+      "strengths": [],
+      "hostSlugs": []
+    },
+    {
+      "slug": "gpt-5-2-codex",
+      "name": "GPT-5.2 Codex",
+      "creator": {
+        "slug": "openai",
+        "name": "OpenAI",
+        "logo": "/img/logos/openai.svg"
+      },
+      "releaseDate": "2025-12-11",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 400000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": [
+        "azure"
+      ]
+    },
+    {
+      "slug": "qwen3-5-122b-a10b",
+      "name": "Qwen3.5 122B A10B",
+      "creator": {
+        "slug": "alibaba",
+        "name": "Alibaba",
+        "logo": "/img/logos/alibaba.svg"
+      },
+      "releaseDate": "2026-02-24",
+      "modelCount": 2,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 262144,
+      "isOpenWeights": true,
+      "acceptsImages": true,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": false,
+      "strengths": [],
+      "hostSlugs": [
+        "siliconflow",
+        "alibaba_cloud",
+        "novita"
+      ]
+    },
+    {
+      "slug": "gemma-4-12b",
+      "name": "Gemma 4 12B",
+      "creator": {
+        "slug": "google",
+        "name": "Google",
+        "logo": "/img/logos/google.svg"
+      },
+      "releaseDate": "2026-06-03",
+      "modelCount": 2,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 262144,
+      "isOpenWeights": true,
+      "acceptsImages": true,
+      "acceptsVideo": true,
+      "acceptsAudio": true,
+      "isDeprecated": false,
+      "strengths": [],
+      "hostSlugs": []
+    },
+    {
+      "slug": "claude-3-5-haiku",
+      "name": "Claude 3.5 Haiku",
+      "creator": {
+        "slug": "anthropic",
+        "name": "Anthropic",
+        "logo": "/img/logos/anthropic.svg"
+      },
+      "releaseDate": "2024-10-22",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 200000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": []
+    },
+    {
+      "slug": "gpt-3-5-turbo",
+      "name": "GPT-3.5 Turbo",
+      "creator": {
+        "slug": "openai",
+        "name": "OpenAI",
+        "logo": "/img/logos/openai.svg"
+      },
+      "releaseDate": "2022-11-30",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 4096,
+      "isOpenWeights": false,
+      "acceptsImages": false,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": []
+    },
+    {
+      "slug": "gemini-2-0-flash-thinking-exp-0121",
+      "name": "Gemini 2.0 Flash Thinking Experimental (Jan '25)",
+      "creator": {
+        "slug": "google",
+        "name": "Google",
+        "logo": "/img/logos/google.svg"
+      },
+      "releaseDate": "2025-01-21",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 1000000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": true,
+      "acceptsAudio": true,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": []
+    },
+    {
+      "slug": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "creator": {
+        "slug": "anthropic",
+        "name": "Anthropic",
+        "logo": "/img/logos/anthropic.svg"
+      },
+      "releaseDate": "2026-09-28",
+      "modelCount": 5,
+      "intelligenceIndex": 54.7282014953324,
+      "intelligenceRange": {
+        "min": 25.599199499284,
+        "max": 54.7282014953324
+      },
+      "costPerTaskRange": {
+        "min": 0.5113424463897498,
+        "max": 10.020621343395753
+      },
+      "contextWindowTokens": 1000000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": false,
+      "strengths": [
+        {
+          "slug": "healthcare-and-medical",
+          "label": "Healthcare & Medical",
+          "rank": 6
+        },
+        {
+          "slug": "strategy-and-ops",
+          "label": "Strategy & Ops",
+          "rank": 7
+        },
+        {
+          "slug": "engineering",
+          "label": "Engineering",
+          "rank": 8
+        },
+        {
+          "slug": "finance-and-accounting",
+          "label": "Finance & Accounting",
+          "rank": 9
+        },
+        {
+          "slug": "legal",
+          "label": "Legal",
+          "rank": 9
+        },
+        {
+          "slug": "economics",
+          "label": "Economics",
+          "rank": 9
+        }
+      ],
+      "hostSlugs": [
+        "anthropic",
+        "azure",
+        "amazon_bedrock",
+        "google"
+      ]
+    },
+    {
+      "slug": "qwen2-5-coder-32b-instruct",
+      "name": "Qwen2.5 Coder Instruct 32B",
+      "creator": {
+        "slug": "alibaba",
+        "name": "Alibaba",
+        "logo": "/img/logos/alibaba.svg"
+      },
+      "releaseDate": "2024-11-11",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 131072,
+      "isOpenWeights": true,
+      "acceptsImages": false,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": []
+    },
+    {
+      "slug": "sonar-reasoning",
+      "name": "Sonar Reasoning",
+      "creator": {
+        "slug": "perplexity",
+        "name": "Perplexity",
+        "logo": "/img/logos/perplexity.svg"
+      },
+      "releaseDate": "2025-01-28",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 127000,
+      "isOpenWeights": false,
+      "acceptsImages": false,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": []
+    },
+    {
+      "slug": "gemma-3-270m",
+      "name": "Gemma 3 270M",
+      "creator": {
+        "slug": "google",
+        "name": "Google",
+        "logo": "/img/logos/google.svg"
+      },
+      "releaseDate": "2025-08-14",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 32000,
+      "isOpenWeights": true,
+      "acceptsImages": false,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": false,
+      "strengths": [],
+      "hostSlugs": []
+    },
+    {
+      "slug": "grok-4-20-0309",
+      "name": "Grok 4.20 0309",
+      "creator": {
+        "slug": "xai",
+        "name": "SpaceXAI",
+        "logo": "/img/logos/spacexai.svg"
+      },
+      "releaseDate": "2026-03-10",
+      "modelCount": 2,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 2000000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": [
+        "xai"
+      ]
+    },
+    {
+      "slug": "gpt-5-1-codex",
+      "name": "GPT-5.1 Codex",
+      "creator": {
+        "slug": "openai",
+        "name": "OpenAI",
+        "logo": "/img/logos/openai.svg"
+      },
+      "releaseDate": "2025-11-13",
+      "modelCount": 1,
+      "intelligenceIndex": null,
+      "intelligenceRange": null,
+      "costPerTaskRange": null,
+      "contextWindowTokens": 400000,
+      "isOpenWeights": false,
+      "acceptsImages": true,
+      "acceptsVideo": false,
+      "acceptsAudio": false,
+      "isDeprecated": true,
+      "strengths": [],
+      "hostSlugs": [
+        "azure"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
+      "slug": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra (Max)",
+      "shortName": "GPT-6.2 Astra (max)",
+      "release": {
+        "slug": "gpt-6-2-astra",
+        "name": "GPT-6.2 Astra"
+      },
+      "releaseDate": "2026-11-17",
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "creator": {
+        "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+        "slug": "openai",
+        "name": "OpenAI",
+        "color": "#1f1f1f",
+        "logo": "/img/logos/openai.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    },
+    {
+      "id": "592572d5-f789-4106-abbc-fadf2206d10b",
+      "slug": "gpt-6-2-astra-xhigh",
+      "name": "GPT-6.2 Astra (Xhigh)",
+      "shortName": "GPT-6.2 Astra (xhigh)",
+      "release": {
+        "slug": "gpt-6-2-astra",
+        "name": "GPT-6.2 Astra"
+      },
+      "releaseDate": "2026-11-17",
+      "effort": {
+        "slug": "xhigh",
+        "label": "xhigh",
+        "level": 50
+      },
+      "creator": {
+        "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+        "slug": "openai",
+        "name": "OpenAI",
+        "color": "#1f1f1f",
+        "logo": "/img/logos/openai.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    },
+    {
+      "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
+      "slug": "gpt-6-2-astra-high",
+      "name": "GPT-6.2 Astra (High)",
+      "shortName": "GPT-6.2 Astra (high)",
+      "release": {
+        "slug": "gpt-6-2-astra",
+        "name": "GPT-6.2 Astra"
+      },
+      "releaseDate": "2026-11-17",
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "creator": {
+        "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+        "slug": "openai",
+        "name": "OpenAI",
+        "color": "#1f1f1f",
+        "logo": "/img/logos/openai.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    },
+    {
+      "id": "8cec011f-c959-4726-8668-2ee2409a6bca",
+      "slug": "gpt-6-2-astra-medium",
+      "name": "GPT-6.2 Astra (Medium)",
+      "shortName": "GPT-6.2 Astra (medium)",
+      "release": {
+        "slug": "gpt-6-2-astra",
+        "name": "GPT-6.2 Astra"
+      },
+      "releaseDate": "2026-11-17",
+      "effort": {
+        "slug": "medium",
+        "label": "medium",
+        "level": 30
+      },
+      "creator": {
+        "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+        "slug": "openai",
+        "name": "OpenAI",
+        "color": "#1f1f1f",
+        "logo": "/img/logos/openai.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    },
+    {
+      "id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
+      "slug": "gpt-6-2-astra-low",
+      "name": "GPT-6.2 Astra (Low)",
+      "shortName": "GPT-6.2 Astra (low)",
+      "release": {
+        "slug": "gpt-6-2-astra",
+        "name": "GPT-6.2 Astra"
+      },
+      "releaseDate": "2026-11-17",
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "creator": {
+        "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+        "slug": "openai",
+        "name": "OpenAI",
+        "color": "#1f1f1f",
+        "logo": "/img/logos/openai.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    },
+    {
+      "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
+      "slug": "claude-fable-5-2",
+      "name": "Claude Fable 5.2 (Max, Default Fallback)",
+      "shortName": "Claude Fable 5.2 (max)",
+      "release": {
+        "slug": "claude-fable-5-2",
+        "name": "Claude Fable 5.2"
+      },
+      "releaseDate": "2026-11-09",
+      "effort": {
+        "slug": "max",
+        "label": "max",
+        "level": 60
+      },
+      "creator": {
+        "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+        "slug": "anthropic",
+        "name": "Anthropic",
+        "color": "#cc785c",
+        "logo": "/img/logos/anthropic.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    },
+    {
+      "id": "76942526-cc96-46b0-bc27-29561c53ed70",
+      "slug": "claude-fable-5-2-xhigh",
+      "name": "Claude Fable 5.2 (Xhigh, Default Fallback)",
+      "shortName": "Claude Fable 5.2 (xhigh)",
+      "release": {
+        "slug": "claude-fable-5-2",
+        "name": "Claude Fable 5.2"
+      },
+      "releaseDate": "2026-11-09",
+      "effort": {
+        "slug": "xhigh",
+        "label": "xhigh",
+        "level": 50
+      },
+      "creator": {
+        "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+        "slug": "anthropic",
+        "name": "Anthropic",
+        "color": "#cc785c",
+        "logo": "/img/logos/anthropic.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    },
+    {
+      "id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
+      "slug": "claude-fable-5-2-high",
+      "name": "Claude Fable 5.2 (High, Default Fallback)",
+      "shortName": "Claude Fable 5.2 (high)",
+      "release": {
+        "slug": "claude-fable-5-2",
+        "name": "Claude Fable 5.2"
+      },
+      "releaseDate": "2026-11-09",
+      "effort": {
+        "slug": "high",
+        "label": "high",
+        "level": 40
+      },
+      "creator": {
+        "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+        "slug": "anthropic",
+        "name": "Anthropic",
+        "color": "#cc785c",
+        "logo": "/img/logos/anthropic.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    },
+    {
+      "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
+      "slug": "claude-fable-5-2-medium",
+      "name": "Claude Fable 5.2 (Medium, Default Fallback)",
+      "shortName": "Claude Fable 5.2 (medium)",
+      "release": {
+        "slug": "claude-fable-5-2",
+        "name": "Claude Fable 5.2"
+      },
+      "releaseDate": "2026-11-09",
+      "effort": {
+        "slug": "medium",
+        "label": "medium",
+        "level": 30
+      },
+      "creator": {
+        "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+        "slug": "anthropic",
+        "name": "Anthropic",
+        "color": "#cc785c",
+        "logo": "/img/logos/anthropic.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    },
+    {
+      "id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
+      "slug": "claude-fable-5-2-low",
+      "name": "Claude Fable 5.2 (Low, Default Fallback)",
+      "shortName": "Claude Fable 5.2 (low)",
+      "release": {
+        "slug": "claude-fable-5-2",
+        "name": "Claude Fable 5.2"
+      },
+      "releaseDate": "2026-11-09",
+      "effort": {
+        "slug": "low",
+        "label": "low",
+        "level": 20
+      },
+      "creator": {
+        "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+        "slug": "anthropic",
+        "name": "Anthropic",
+        "color": "#cc785c",
+        "logo": "/img/logos/anthropic.svg"
+      },
+      "intelligenceIndexEvaluations": []
+    }
+  ],
+  "comparison": "<table><thead><tr><td></td><th><a href=\"/models/claude-fable-5-2\">Claude Fable 5.2 (max)</a></th><th><a href=\"/models/claude-fable-5-2\">Claude Fable 5.2 (xhigh)</a></th><th><a href=\"/models/gpt-6-2-astra\">GPT-6.2 Astra (max)</a></th><th><a href=\"/models/claude-fable-5-2\">Claude Fable 5.2 (high)</a></th><th><a href=\"/models/gpt-6-2-astra\">GPT-6.2 Astra (xhigh)</a></th><th><a href=\"/models/gpt-6-2-astra\">GPT-6.2 Astra (high)</a></th><th><a href=\"/models/gpt-6-2-astra\">GPT-6.2 Astra (medium)</a></th><th><a href=\"/models/claude-fable-5-2\">Claude Fable 5.2 (medium)</a></th><th><a href=\"/models/claude-fable-5-2\">Claude Fable 5.2 (low)</a></th><th><a href=\"/models/gpt-6-2-astra\">GPT-6.2 Astra (low)</a></th></tr></thead><tbody><tr><th colSpan=\"11\"><button type=\"button\" aria-expanded=\"false\"><span>Intelligence<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22v-6\"></path><path d=\"M12 8V2\"></path><path d=\"M4 12H2\"></path><path d=\"M10 12H8\"></path><path d=\"M16 12h-2\"></path><path d=\"M22 12h-2\"></path><path d=\"m15 19-3 3-3-3\"></path><path d=\"m15 5-3-3-3 3\"></path></svg></span></button></th></tr><tr><th scope=\"row\"><span>Intelligence Index</span></th><td><div>65</div></td><td><div>62</div></td><td><div>62</div></td><td><div>62</div></td><td><div>62</div></td><td><div>60</div></td><td><div>57</div></td><td><div>56</div></td><td><div>54</div></td><td><div>46</div></td></tr><tr><th scope=\"row\"><span>Healthcare &amp; Medical</span></th><td><div>65</div></td><td><div>--</div></td><td><div>57</div></td><td><div>--</div></td><td><div>55</div></td><td><div>54</div></td><td><div>50</div></td><td><div>--</div></td><td><div>--</div></td><td><div>42</div></td></tr><tr><th colSpan=\"11\"><button type=\"button\" aria-expanded=\"false\"><span>Cost<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22v-6\"></path><path d=\"M12 8V2\"></path><path d=\"M4 12H2\"></path><path d=\"M10 12H8\"></path><path d=\"M16 12h-2\"></path><path d=\"M22 12h-2\"></path><path d=\"m15 19-3 3-3-3\"></path><path d=\"m15 5-3-3-3 3\"></path></svg></span></button></th></tr><tr><th colSpan=\"11\"><button type=\"button\" aria-expanded=\"false\"><span>Performance<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22v-6\"></path><path d=\"M12 8V2\"></path><path d=\"M4 12H2\"></path><path d=\"M10 12H8\"></path><path d=\"M16 12h-2\"></path><path d=\"M22 12h-2\"></path><path d=\"m15 19-3 3-3-3\"></path><path d=\"m15 5-3-3-3 3\"></path></svg></span></button></th></tr><tr><th scope=\"row\"><span>Time per Task</span><span>Minutes</span></th><td><div>40.5</div></td><td><div>24.1</div></td><td><div>16.5</div></td><td><div>14.7</div></td><td><div>9.0</div></td><td><div>7.3</div></td><td><div>5.5</div></td><td><div>6.5</div></td><td><div>5.4</div></td><td><div>2.2</div></td></tr><tr><th scope=\"row\"><span>Output Speed</span><span>tok/s</span></th><td><div>113</div></td><td><div>112</div></td><td><div>42</div></td><td><div>111</div></td><td><div>41</div></td><td><div>41</div></td><td><div>40</div></td><td><div>110</div></td><td><div>111</div></td><td><div>40</div></td></tr><tr><th scope=\"row\"><span>End-to-End Time</span><span>Mean of Single-Request Workloads (s)</span></th><td><div>380.81</div></td><td><div>139.87</div></td><td><div>426.97</div></td><td><div>67.89</div></td><td><div>198.43</div></td><td><div>131.32</div></td><td><div>91.61</div></td><td><div>53.18</div></td><td><div>44.94</div></td><td><div>72.75</div></td></tr><tr><th colSpan=\"11\"><button type=\"button\" aria-expanded=\"true\"><span>Features<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22v-6\"></path><path d=\"M12 8V2\"></path><path d=\"M4 12H2\"></path><path d=\"M10 12H8\"></path><path d=\"M16 12h-2\"></path><path d=\"M22 12h-2\"></path><path d=\"m15 19-3-3-3 3\"></path><path d=\"m15 5-3 3-3-3\"></path></svg></span></button></th></tr><tr><th scope=\"row\"><span>Providers</span></th><td><div><a target=\"_blank\" href=\"/models/claude-fable-5-2/providers\"><div data-state=\"closed\"><img alt=\"Anthropic\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/anthropic.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td><td><div><a target=\"_blank\" href=\"/models/claude-fable-5-2/providers\"><div data-state=\"closed\"><img alt=\"Anthropic\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/anthropic.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td><td><div><a target=\"_blank\" href=\"/models/gpt-6-2-astra/providers\"><div data-state=\"closed\"><img alt=\"OpenAI\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/openai.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td><td><div><a target=\"_blank\" href=\"/models/claude-fable-5-2/providers\"><div data-state=\"closed\"><img alt=\"Anthropic\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/anthropic.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td><td><div><a target=\"_blank\" href=\"/models/gpt-6-2-astra/providers\"><div data-state=\"closed\"><img alt=\"OpenAI\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/openai.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td><td><div><a target=\"_blank\" href=\"/models/gpt-6-2-astra/providers\"><div data-state=\"closed\"><img alt=\"OpenAI\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/openai.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td><td><div><a target=\"_blank\" href=\"/models/gpt-6-2-astra/providers\"><div data-state=\"closed\"><img alt=\"OpenAI\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/openai.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td><td><div><a target=\"_blank\" href=\"/models/claude-fable-5-2/providers\"><div data-state=\"closed\"><img alt=\"Anthropic\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/anthropic.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td><td><div><a target=\"_blank\" href=\"/models/claude-fable-5-2/providers\"><div data-state=\"closed\"><img alt=\"Anthropic\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/anthropic.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td><td><div><a target=\"_blank\" href=\"/models/gpt-6-2-astra/providers\"><div data-state=\"closed\"><img alt=\"OpenAI\" loading=\"lazy\" width=\"16\" height=\"16\" decoding=\"async\" data-nimg=\"1\" src=\"/img/logos/openai.svg\"/></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div></td></tr></tbody></table>",
+  "methodology": "<h3>Artificial Analysis Intelligence Index v5.0.2</h3><table><thead><tr><th>Category</th><th>Evaluation</th><th>Questions</th><th>Repeats</th><th>Response Type</th><th>Scoring</th><th>Intelligence <br/> Index Weighting</th><th>Tool <br/> Usage</th><th>Private</th></tr></thead><tbody><tr><td rowSpan=\"3\">Knowledge Work (25%)</td><td>AA-Briefcase v1.1</td><td>91 tasks across 4 scenarios</td><td>1</td><td>Agentic task completion with file outputs</td><td>Combined Elo from pairwise comparisons on rubric-graded task success, analytical quality and presentation quality</td><td>15%</td><td>✓</td><td><button data-state=\"closed\">✓</button></td></tr><tr><td>AutomationBench-AA</td><td>657 tasks</td><td>1</td><td>SaaS workflow automation with REST API tools</td><td>Objective completion, with zero credit for tasks that trigger a guardrail violation</td><td>5%</td><td>✓</td><td><button data-state=\"closed\">✓</button></td></tr><tr><td>GDP.pdf</td><td>100 tasks across 10 domains</td><td>5</td><td>Free-form answer grounded in a long PDF</td><td>Rubric judge, All-pass</td><td>5%</td><td>✗</td><td>✗</td></tr><tr><td rowSpan=\"2\">Coding (25%)</td><td>FrontierCode-AA 2.0</td><td>132</td><td>3</td><td>Code changes to open-source repositories</td><td>Tests and a rubric judge; failing any blocking check scores zero</td><td>15%</td><td><button data-state=\"closed\">✓</button></td><td><button data-state=\"closed\">✓</button></td></tr><tr><td>Terminal-Bench 4.1</td><td>66</td><td>3</td><td>Terminal-based task execution</td><td>Test suite pass/fail, pass@1</td><td>10%</td><td><button data-state=\"closed\">✓</button></td><td>✗</td></tr><tr><td rowSpan=\"2\">Science (25%)</td><td>Terminal-Bench-Science 0.1</td><td>70 (5 domains)</td><td>3</td><td>Terminal-based task execution</td><td>Test suite pass/fail, pass@1</td><td>15%</td><td><button data-state=\"closed\">✓</button></td><td>✗</td></tr><tr><td>CritPt v2 (Hard Subset)</td><td>40 (hard subset of 70)</td><td>5</td><td>Python Functions, Symbolic Expressions, Numerical Answers</td><td>Official grading server, pass@1</td><td>10%</td><td><button data-state=\"closed\">✓</button></td><td><button data-state=\"closed\">✓</button></td></tr><tr><td rowSpan=\"2\">General (25%)</td><td>AA-Omniscience v1.1</td><td>3,000</td><td>1</td><td>Open Answer</td><td>Accuracy (10%) and 1 - Hallucination Rate (5%) as separate components</td><td>15%</td><td>✗</td><td><button data-state=\"closed\">✓</button></td></tr><tr><td>HLE-Diamond</td><td>1,000 (500 reasoning, 500 knowledge)</td><td>1</td><td>Open Answer</td><td>Answer matcher, pass@1</td><td>10%</td><td>✗</td><td>✗</td></tr></tbody></table>"
+}

@@ -1,243 +1,215 @@
 #!/usr/bin/env node
-/**
- * 从 artificialanalysis.ai 抓取模型数据，生成 data/models.js 与 data/models.json
- *
- * 数据来源：
- *   1. /leaderboards/models                    -> 全部模型的核心指标（上下文 / 智能指数 / 成本 / 速度 / 延迟）
- *   2. /models/releases                        -> 所有 release 的 slug
- *   3. /models/releases/comparisons/A-vs-B     -> 每个 release 下各 effort 档位的完整指标
- *
- * 作为模块使用：import { scrape, writeData } from "./scraper.mjs"
- * 命令行使用：   node scripts/fetch-data.mjs   （需要 Node >= 18，无任何第三方依赖）
- */
-import { mkdir, writeFile } from "node:fs/promises";
+/** Public-page snapshot, Node >=18, no third-party dependencies. */
+import { mkdir, writeFile, rename } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE = "https://artificialanalysis.ai";
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const UA =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const METHOD = "/methodology/intelligence-benchmarking";
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function get(path, { retries = 2 } = {}) {
-  for (let i = 0; i <= retries; i++) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const res = await fetch(BASE + path, { headers: { "user-agent": UA } });
+      const res = await fetch(BASE + path, {
+        headers: { "user-agent": "AI-Arena/2.0 (local public leaderboard reader)" },
+        signal: AbortSignal.timeout(30000),
+      });
       if (res.status === 404) return null;
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.text();
-    } catch (e) {
-      if (i === retries) throw new Error(`GET ${path} failed: ${e.message}`);
-      await sleep(800 * (i + 1));
+    } catch (error) {
+      if (attempt === retries) throw new Error(`GET ${path} failed: ${error.message}`);
+      await sleep(800 * (attempt + 1));
     }
   }
 }
 
-const decode = (s) =>
-  s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'")
-    .replace(/&nbsp;/g, " ");
-const text = (html) => decode(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
-const clean = (v) => (v === "" || v === "--" || v === "\\--" ? null : v);
+export const decode = (s) => s.replace(/&(?:amp|lt|gt|quot|apos|nbsp);|&#(?:x[\da-f]+|\d+);/gi, (m) => {
+  const named = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'", "&nbsp;": " " };
+  if (named[m.toLowerCase()]) return named[m.toLowerCase()];
+  const n = m.slice(2, -1);
+  const code = n[0].toLowerCase() === "x" ? parseInt(n.slice(1), 16) : parseInt(n, 10);
+  return code <= 0x10ffff ? String.fromCodePoint(code) : m;
+});
+export const text = (html) => decode(html.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+const clean = (v) => !v || /^(?:--|\\--|—|N\/A)$/.test(v) ? null : v.trim();
 
-/* ---------------------------------- 排行榜 --------------------------------- */
-function parseLeaderboard(html) {
-  const out = [];
-  for (const tr of html.split("<tr").slice(1)) {
-    const cells = tr.match(/<td[\s\S]*?<\/td>/g);
-    if (!cells || cells.length < 9) continue;
-    const slug = (cells[cells.length - 1].match(/href="\/models\/([^"\/]+)"/) || [])[1];
-    if (!slug) continue;
-    const t = cells.map(text);
-    out.push({
-      slug,
-      name: t[0],
-      context: clean(t[1]),
-      creator: t[2],
-      index: clean(t[3]),
-      cost: clean(t[4]),
-      speed: clean(t[5]),
-      ttft: clean(t[6]),
-      e2e: clean(t[7]),
-    });
+/** Read JSON records in Next's public RSC stream. Never evaluate page scripts. */
+export function pageRecords(html = "") {
+  let stream = "";
+  for (const match of html.matchAll(/self\.__next_f\.push\((\[[\s\S]*?\])\)<\/script>/g)) {
+    try {
+      const [type, chunk] = JSON.parse(match[1]);
+      if (type === 1 && typeof chunk === "string") stream += chunk;
+    } catch { /* Ignore non-JSON chunks, fail at schema validation below. */ }
   }
-  return out;
+  const records = [];
+  for (const line of stream.split("\n")) {
+    try { records.push(JSON.parse(line.slice(line.indexOf(":") + 1))); } catch {}
+  }
+  return records;
+}
+function findProps(records, predicate) {
+  let found;
+  function walk(value) {
+    if (found || !value || typeof value !== "object") return;
+    if (!Array.isArray(value) && predicate(value)) { found = value; return; }
+    for (const child of Object.values(value)) walk(child);
+  }
+  for (const record of records) walk(record);
+  return found;
 }
 
-/* ------------------------------- release 列表 ------------------------------- */
-function parseReleaseSlugs(html) {
-  return [...new Set([...html.matchAll(/href="\/models\/releases\/([^"\/]+)"/g)].map((m) => m[1]))];
+export function parseLeaderboard(html) {
+  const props = findProps(pageRecords(html), (p) => Array.isArray(p.initialModels) && p.initialModels.some((m) => m.modelCreatorName));
+  if (!props || props.initialModels.length < 20 || props.initialModels.some((m) => !m.id || !m.release?.slug || !m.name)) {
+    throw new Error("排行榜模型结构变化，已放弃更新并保留旧数据");
+  }
+  return props.initialModels;
+}
+export function parseReleases(html) {
+  const props = findProps(pageRecords(html), (p) => Array.isArray(p.releases) && p.releases.some((r) => Number.isInteger(r.modelCount)));
+  if (!props || props.releases.length < 20) throw new Error("模型目录结构变化，已放弃更新并保留旧数据");
+  return props.releases.filter((r) => !r.isDeprecated);
 }
 
-/* ------------------------------- 对比页表格 -------------------------------- */
-function parseComparison(html) {
-  const tableHtml = (html.match(/<table[\s\S]*?<\/table>/) || [])[0];
-  if (!tableHtml) return null;
+export function parseMethodology(html) {
+  const version = text(html || "").match(/Artificial Analysis Intelligence Index (v\d+(?:\.\d+)+)/)?.[1];
+  const table = (html || "").match(/<table\b[\s\S]*?<\/table>/)?.[0];
+  const evaluations = [];
+  let category;
+  for (const row of (table || "").match(/<tr\b[\s\S]*?<\/tr>/g) || []) {
+    const cells = (row.match(/<td\b[\s\S]*?<\/td>/g) || []).map(text);
+    if (!cells.length) continue;
+    if (cells.length === 9) category = cells.shift();
+    if (cells.length !== 8 || !/^\d+(?:\.\d+)?%$/.test(cells[5])) throw new Error("评测权重表结构变化，已保留旧数据");
+    evaluations.push({ label: cells[0], category, weight: parseFloat(cells[5]) });
+  }
+  if (!version || !evaluations.length || evaluations.reduce((sum, e) => sum + e.weight, 0) !== 100) {
+    throw new Error("无法核对评测版本与权重，已放弃更新并保留旧数据");
+  }
+  return { version, url: BASE + METHOD, evaluations };
+}
 
-  const thead = tableHtml.match(/<thead[\s\S]*?<\/thead>/)[0];
-  const cols = [...thead.matchAll(/<th[^>]*>\s*<a[^>]*href="\/models\/([^"\/]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({
-    slug: m[1],
-    name: text(m[2]),
-  }));
-  if (!cols.length) return null;
-
+const canonicalLabel = (s) => s === "End-to-End Time" ? "End-to-End Response Time" : s;
+export function parseComparison(html) {
+  const props = findProps(pageRecords(html), (p) => Array.isArray(p.models) && p.models.some((m) => m.slug && m.release && m.intelligenceIndexEvaluations));
+  const table = html?.match(/<table\b[\s\S]*?<\/table>/)?.[0];
+  if (!props || !table) return null;
+  const head = table.match(/<thead\b[\s\S]*?<\/thead>/)?.[0] || "";
+  const cols = [...head.matchAll(/<th\b[^>]*>\s*<a\b[^>]*href="\/models\/([^"/]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((match) => {
+    const name = text(match[2]);
+    // Since the route migration, every effort links to the SAME release URL.
+    // Join with structured model identities, never use that URL as the variant key.
+    const matches = props.models.filter((m) => m.release.slug === match[1] && [m.shortName, m.name].includes(name));
+    if (matches.length !== 1) throw new Error(`无法唯一识别模型档位：${name}`);
+    const raw = matches[0];
+    return { slug: raw.slug, id: raw.id, name: raw.name, releaseSlug: raw.release.slug,
+      releaseDate: raw.releaseDate, effort: raw.effort?.slug || "", creator: raw.creator?.name || "" };
+  });
+  if (!cols.length || new Set(cols.map((c) => c.slug)).size !== cols.length) throw new Error("对比页模型身份重复或缺失");
   const rows = [];
   let section = "";
-  for (const tr of tableHtml.match(/<tr[\s\S]*?<\/tr>/g)) {
-    if (tr.includes("<thead")) continue;
-    if (/<th[^>]*colSpan/i.test(tr) || /<th[^>]*colspan/i.test(tr)) {
-      section = text(tr.match(/<th[\s\S]*?<\/th>/)[0]);
-      continue;
-    }
-    const th = tr.match(/<th scope="row"[\s\S]*?<\/th>/);
+  for (const row of table.match(/<tr\b[\s\S]*?<\/tr>/g) || []) {
+    if (/<th\b[^>]*colspan=/i.test(row)) { section = text(row.match(/<th\b[\s\S]*?<\/th>/)[0]); continue; }
+    const th = row.match(/<th\b[^>]*scope="row"[\s\S]*?<\/th>/)?.[0];
     if (!th) continue;
-    const spans = [...th[0].matchAll(/<span[^>]*>([\s\S]*?)<\/span>/g)].map((m) => text(m[1]));
-    const label = spans[0];
+    const spans = [...th.matchAll(/<span\b[^>]*>([\s\S]*?)<\/span>/g)].map((m) => text(m[1]));
+    const label = canonicalLabel(spans[0]);
     if (!label) continue;
-    const unit = spans[1] || "";
-    const cells = (tr.match(/<td[\s\S]*?<\/td>/g) || []).map((td) => {
-      const alts = [...td.matchAll(/<img[^>]*alt="([^"]*)"/g)].map((m) => decode(m[1]));
-      const t = text(td);
-      if (label === "Providers") return alts.length ? [...new Set(alts)].join(", ") : null;
-      return clean(t);
+    const cells = (row.match(/<td\b[\s\S]*?<\/td>/g) || []).map((cell) => {
+      if (label === "Providers") {
+        const names = [...cell.matchAll(/<img\b[^>]*alt="([^"]*)"/g)].map((m) => decode(m[1]));
+        return names.length ? [...new Set(names)].join(", ") : clean(text(cell));
+      }
+      return clean(text(cell));
     });
-    rows.push({ section, label, unit, cells });
+    if (cells.length !== cols.length) throw new Error(`对比页指标列数异常：${label}`);
+    rows.push({ section, label, unit: spans[1] || "", cells });
   }
+  if (!rows.some((r) => r.label === "Intelligence Index")) throw new Error("对比页缺少智能指数");
   return { cols, rows };
 }
 
-/* ---------------------------------- 主流程 ---------------------------------- */
-export async function scrape({ onProgress = () => {} } = {}) {
+export async function scrape({ onProgress = () => {}, fetchPage = get } = {}) {
   const log = (msg, pct) => onProgress({ msg, pct });
-  log("抓取排行榜 ...", 2);
-  const lbHtml = await get("/leaderboards/models");
+  log("核对排行榜、模型目录与当前评测协议 ...", 2);
+  const [lbHtml, releaseHtml, methodHtml] = await Promise.all([
+    fetchPage("/leaderboards/models"), fetchPage("/models/releases"), fetchPage(METHOD),
+  ]);
   const leaderboard = parseLeaderboard(lbHtml);
-  if (leaderboard.length < 20) throw new Error(`排行榜解析异常（仅 ${leaderboard.length} 行），页面结构可能已变化，已放弃更新`);
-  log(`排行榜共 ${leaderboard.length} 个模型`, 10);
+  const releases = parseReleases(releaseHtml);
+  const methodology = parseMethodology(methodHtml);
+  const knownReleases = new Set(releases.map((r) => r.slug));
+  if (leaderboard.some((m) => !knownReleases.has(m.release.slug))) throw new Error("模型目录与排行榜不一致，请稍后重试");
+  log(`${methodology.version} · ${releases.length} 个当前系列 · ${leaderboard.length} 个模型档位`, 10);
 
-  log("抓取 release 列表 ...", 12);
-  const releases = parseReleaseSlugs(await get("/models/releases"));
-  log(`发现 ${releases.length} 个 release，开始抓取详情 ...`, 15);
-
-  const details = new Map(); // model slug -> { label: value }
-  const metricMeta = new Map(); // label -> { section, unit }
-  const coveredReleases = new Set();
+  const models = new Map(), metrics = new Map(), covered = new Set();
+  function ingest(parsed) {
+    for (const row of parsed.rows) {
+      const previous = metrics.get(row.label);
+      if (previous && previous.unit !== row.unit) throw new Error(`同次抓取指标单位不一致：${row.label}`);
+      metrics.set(row.label, { label: row.label, section: row.section, unit: row.unit });
+    }
+    parsed.cols.forEach((col, i) => {
+      const values = Object.fromEntries(parsed.rows.filter((r) => r.cells[i] != null).map((r) => [r.label, r.cells[i]]));
+      const index = values["Intelligence Index"];
+      const estimated = !!index?.includes("*");
+      if (estimated) values["Intelligence Index"] = index.replace(/\*/g, "").trim();
+      models.set(col.slug, { ...col, sourceUrl: `${BASE}/models/${col.releaseSlug}`, metrics: values, detailed: true, ...(estimated ? { estimated: true } : {}) });
+      covered.add(col.releaseSlug);
+    });
+  }
+  const pairs = [];
+  for (let i = 0; i < releases.length; i += 2) pairs.push([releases[i].slug, releases[i + 1]?.slug || releases[0].slug]);
+  let cursor = 0, done = 0;
   const failed = [];
-
-  async function tryPair(a, b) {
-    for (const [x, y] of [
-      [a, b],
-      [b, a],
-    ]) {
-      const html = await get(`/models/releases/comparisons/${x}-vs-${y}`);
-      await sleep(250);
-      if (!html) continue;
-      const parsed = parseComparison(html);
-      if (!parsed) continue;
-      parsed.cols.forEach((c, i) => {
-        const rec = details.get(c.slug) || { __name: c.name };
-        for (const r of parsed.rows) {
-          if (!metricMeta.has(r.label)) metricMeta.set(r.label, { section: r.section, unit: r.unit });
-          if (r.cells[i] != null) rec[r.label] = r.cells[i];
-        }
-        details.set(c.slug, rec);
-      });
-      coveredReleases.add(a).add(b);
-      log(`✓ ${x} vs ${y} (${parsed.cols.length} 个模型)`, 15 + Math.min(80, (coveredReleases.size / releases.length) * 80));
-      return true;
-    }
-    return false;
-  }
-
-    for (const r of releases) {
-    if (coveredReleases.has(r)) continue;
-    const candidates = [
-      ...releases.filter((x) => x !== r && !coveredReleases.has(x)),
-      ...releases.filter((x) => x !== r && coveredReleases.has(x)),
-    ].slice(0, 8);
-    let ok = false;
-    for (const c of candidates) {
-      if (await tryPair(r, c)) {
-        ok = true;
-        break;
+  // Three bounded workers; page requests have timeouts and retries.
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    while (cursor < pairs.length) {
+      const [a, b] = pairs[cursor++];
+      let parsed;
+      for (const [x, y] of [[a, b], [b, a]]) {
+        const html = await fetchPage(`/models/comparisons/${x}-vs-${y}`);
+        parsed = html ? parseComparison(html) : null;
+        if (parsed) break;
       }
+      if (parsed) ingest(parsed);
+      else failed.push(a, b);
+      done++;
+      log(`已读取 ${done}/${pairs.length} 个对比页 · ${models.size} 个模型`, 10 + done / pairs.length * 82);
+      await sleep(150);
     }
-    if (!ok) {
-      failed.push(r);
-      log(`✗ ${r} 无可用对比页，仅使用排行榜数据`);
-    }
+  }));
+  const byId = new Set([...models.values()].map((m) => m.id));
+  const missing = leaderboard.filter((m) => !byId.has(m.id));
+  if (failed.length || missing.length || releases.some((r) => !covered.has(r.slug))) {
+    throw new Error(`数据不完整（${missing.length} 个模型未匹配，${new Set(failed).size} 个系列详情失败），已保留旧快照`);
   }
-
-  /* ----------------------------- 合并排行榜与详情 ----------------------------- */
-  const models = [];
-  const seen = new Set();
-  const mk = (slug, name, creator) => ({ slug, name, creator, metrics: {} });
-
-  for (const lb of leaderboard) {
-    if (seen.has(lb.slug)) continue;
-    seen.add(lb.slug);
-    const m = mk(lb.slug, lb.name, lb.creator);
-    const base = {
-      "Context Window": lb.context,
-      "Intelligence Index": lb.index,
-      "Cost per Task": lb.cost,
-      "Output Speed": lb.speed,
-      "Time to First Token": lb.ttft,
-      "End-to-End Response Time": lb.e2e,
-      Creator: lb.creator,
-    };
-    for (const [k, v] of Object.entries(base)) if (v != null) m.metrics[k] = v;
-    const d = details.get(lb.slug);
-    if (d) {
-      const { __name, ...rest } = d;
-      Object.assign(m.metrics, rest); // 详情页数据优先
-      m.detailed = true;
-    }
-    models.push(m);
+  for (const evaluation of methodology.evaluations) {
+    if (!metrics.has(evaluation.label)) throw new Error(`新协议指标尚未接入：${evaluation.label}，已保留旧快照`);
   }
-  // 只在对比页出现、不在排行榜里的模型
-  for (const [slug, d] of details) {
-    if (seen.has(slug)) continue;
-    const { __name, ...rest } = d;
-    const m = mk(slug, __name, rest.Creator || "");
-    m.metrics = rest;
-    m.detailed = true;
-    models.push(m);
-  }
-
-  // 清理：智能指数里的 "*" 标记（表示估算值）
-  for (const m of models) {
-    const idx = m.metrics["Intelligence Index"];
-    if (idx && idx.endsWith("*")) {
-      m.metrics["Intelligence Index"] = idx.slice(0, -1);
-      m.estimated = true;
-    }
-  }
-
-  const payload = {
-    meta: {
-      source: BASE + "/leaderboards/models",
-      fetchedAt: new Date().toISOString(),
-      modelCount: models.length,
-      detailedCount: models.filter((m) => m.detailed).length,
-    },
-    metrics: [...metricMeta].map(([label, v]) => ({ label, ...v })),
-    models,
+  // Do not silently carry old scores into a new methodology snapshot.
+  const list = [...models.values()].filter((m) => knownReleases.has(m.releaseSlug));
+  list.sort((a, b) => (parseFloat(b.metrics["Intelligence Index"]) || 0) - (parseFloat(a.metrics["Intelligence Index"]) || 0) || a.name.localeCompare(b.name));
+  log(`核对完成：${list.length} 个模型，协议 ${methodology.version}`, 100);
+  return {
+    meta: { schemaVersion: 2, source: BASE + "/leaderboards/models", fetchedAt: new Date().toISOString(),
+      modelCount: list.length, detailedCount: list.filter((m) => m.detailed).length,
+      releaseCount: releases.length, failedReleases: [], methodology },
+    metrics: [...metrics.values()], models: list,
   };
-
-  payload.meta.failedReleases = failed;
-  return payload;
 }
 
-/** 把抓取结果写入 data/models.json 与 data/models.js（后者供 file:// 直接打开使用） */
+/** Each cache file is replaced atomically; an interrupted write keeps valid JSON. */
 export async function writeData(payload) {
-  await mkdir(join(ROOT, "data"), { recursive: true });
-  await writeFile(join(ROOT, "data/models.json"), JSON.stringify(payload, null, 1));
-  await writeFile(join(ROOT, "data/models.js"), "window.AA_DATA = " + JSON.stringify(payload) + ";\n");
+  const dir = join(ROOT, "data");
+  await mkdir(dir, { recursive: true });
+  for (const [name, content] of [["models.json", JSON.stringify(payload, null, 1)], ["models.js", "window.AA_DATA = " + JSON.stringify(payload) + ";\n"]]) {
+    const tmp = join(dir, `${name}.${process.pid}.tmp`);
+    await writeFile(tmp, content);
+    await rename(tmp, join(dir, name));
+  }
 }

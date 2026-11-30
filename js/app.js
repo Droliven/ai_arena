@@ -18,6 +18,12 @@
     "GDPval-AA v2.1": { zh: "GDPval-AA（职业任务 Elo）", dir: "high" },
     "AutomationBench-AA": { zh: "AutomationBench（自动化）", dir: "high" },
     "Terminal-Bench 4.0": { zh: "Terminal-Bench（终端智能体）", dir: "high" },
+    "Terminal-Bench 4.1": { zh: "Terminal-Bench（终端智能体）", dir: "high" },
+    "FrontierCode-AA 2.0": { zh: "FrontierCode（真实仓库编码）", dir: "high" },
+    "Terminal-Bench-Science 0.1": { zh: "终端科学任务", dir: "high" },
+    "HLE-Diamond": { zh: "HLE-Diamond（知识与推理）", dir: "high" },
+    "CritPt v2 (Hard Subset)": { zh: "CritPt v2（物理推理困难集）", dir: "high" },
+    "AA-Omniscience v1.1": { zh: "AA-Omniscience（知识与幻觉）", dir: "high" },
     SciCode: { zh: "SciCode（科学编程）", dir: "high" },
     "Humanity's Last Exam": { zh: "人类最后的考试 HLE", dir: "high" },
     "GDP.pdf": { zh: "GDP.pdf（文档理解）", dir: "high" },
@@ -72,12 +78,12 @@
   }
   const EFFORT = { low: 1, minimal: 1, medium: 2, high: 3, xhigh: 4, max: 5 };
   const shortVar = (m) => (m.variant || "").replace(/\s*with fallback/i, "").trim();
-  const effortRank = (m) => EFFORT[shortVar(m).split(/[ ,]/)[0].toLowerCase()] ?? 0;
+  const effortRank = (m) => EFFORT[m.effort || shortVar(m).split(/[ ,]/)[0].toLowerCase()] ?? 0;
   /** 简短显示名：Claude Opus 5.5 · high */
   const shortName = (m) => (shortVar(m) ? `${m.family} · ${shortVar(m)}` : m.family);
   function setData(d) {
     DATA = d;
-    MODELS = d.models.map((m) => Object.assign(m, famOf(m), { fkey: m.creator + "::" + famOf(m).family }));
+    MODELS = d.models.map((m) => ({ ...m, ...famOf(m), fkey: m.creator + "::" + (m.releaseSlug || famOf(m).family) }));
     BY_SLUG = new Map(MODELS.map((m) => [m.slug, m]));
   }
   function num(raw, label) {
@@ -87,7 +93,7 @@
       if (!mt) return null;
       return parseFloat(mt[1]) * (mt[2] ? (mt[2].toLowerCase() === "m" ? 1e6 : 1e3) : 1);
     }
-    const v = parseFloat(String(raw).replace(/[$,%]/g, ""));
+    const v = parseFloat(String(raw).replace(/−/g, "-").replace(/[$,%]/g, ""));
     return Number.isFinite(v) ? v : null;
   }
   const val = (m, label) => num(m.metrics[label], label);
@@ -261,7 +267,7 @@
       }],
       ["⚡ 最快 5（智能≥30）", () => pool().filter((m) => idxOf(m) >= 30 && val(m, "Output Speed") != null).sort((a, b) => val(b, "Output Speed") - val(a, "Output Speed")).slice(0, 5)],
       ["💰 最省 5（智能≥30）", () => pool().filter((m) => idxOf(m) >= 30 && val(m, "Cost per Task") != null).sort((a, b) => val(a, "Cost per Task") - val(b, "Cost per Task")).slice(0, 5)],
-      ["🔓 开源 Top 5", () => MODELS.filter((m) => idxOf(m) != null && /open/i.test(m.metrics.License || "")).sort((a, b) => idxOf(b) - idxOf(a)).slice(0, 5)],
+      ["🔓 开放权重 Top 5", () => MODELS.filter((m) => idxOf(m) != null && /open/i.test(m.metrics.License || "")).sort((a, b) => idxOf(b) - idxOf(a)).slice(0, 5)],
     ];
     $("presets").replaceChildren(...presets.map(([t, f]) => el("button", { class: "preset", onclick: () => setSelected(f().map((m) => m.slug)) }, t)));
   }
@@ -298,6 +304,7 @@
     $("empty").hidden = has;
     $("result").hidden = !has;
     $("side-count").textContent = $("side-count").textContent.replace(/已选 \d+/, "已选 " + selected.length);
+    window.updateCommunityModels(selected.map((s) => BY_SLUG.get(s)));
     if (!has) return;
     const ms = sortedSelected();
     const an = analyze(ms);
@@ -336,13 +343,12 @@
     let strongest = null;
     if (withIdx.length) {
       strongest = withIdx.reduce((a, b) => (idxOf(b) > idxOf(a) || (idxOf(b) === idxOf(a) && (val(b, COST) ?? 1e9) < (val(a, COST) ?? 1e9))) ? b : a);
-      cards.push(card("c-top", "🧠 最强", idxOf(strongest), strongest, val(strongest, COST) != null ? `智能指数 · 单任务成本 ${money(val(strongest, COST))}` : "智能指数"));
+      cards.push(card("c-top", "🧠 榜单最高分", idxOf(strongest), strongest, val(strongest, COST) != null ? `所选模型中 · 评测单任务成本 ${money(val(strongest, COST))}` : "所选模型的智能指数"));
       const enough = an.pts.filter((m) => idxOf(m) >= idxOf(strongest) * 0.9);
       if (enough.length) {
         const w = by(enough, (m) => val(m, COST), -1);
-        const same = w === strongest;
-        cards.push(card("c-value", "⚖ 够用且最省", money(val(w, COST)), w,
-          same ? "最强者本身就是最省的" : `智能 ${idxOf(w)}，达到最强的 ${Math.round((idxOf(w) / idxOf(strongest)) * 100)}%`));
+        cards.push(card("c-value", "⚖ 高分模型中成本最低", money(val(w, COST)), w,
+          `智能指数 ${idxOf(w)} · 筛选门槛为最高分 × 0.9，非能力比例`));
       }
     }
     const fast = ms.filter((m) => val(m, "Output Speed") != null);
@@ -354,10 +360,10 @@
     const n = an.pts.length, f = an.front.length, d = an.dom.size;
     let txt;
     if (n < 2) txt = "至少选择 2 个带「成本 + 智能指数」数据的模型，才能给出性价比结论。";
-    else if (!d) txt = `这 ${n} 个模型互不取代：每一个都在「更强」与「更省」之间各有取舍，见下方「性价比阶梯」。`;
-    else txt = `${n} 个模型里有 ${d} 个存在「更省且不弱」的替代项（图中空心点）；其余 ${f} 个构成性价比前沿，可结合预算和场景参考。`;
+    else if (!d) txt = `按本次评测分数与成本，这 ${n} 个模型均在前沿，见下方「性价比阶梯」。`;
+    else txt = `按本次评测分数与成本，${n} 个模型中有 ${d} 个存在「成本更低且分数不低」或「同价更高分」的选项（图中空心点）；其余 ${f} 个构成前沿。`;
     const missing = ms.length - n;
-    $("insight").textContent = txt + (missing ? ` 另有 ${missing} 个模型缺少成本或智能数据，未参与性价比判断。` : "");
+    $("insight").textContent = txt + " 该结论仅覆盖这两个指标，费用为评测任务成本，不是订阅价格或你的实际账单。" + (missing ? ` 另有 ${missing} 个模型缺少可用于对数图的正成本或智能指数，未参与前沿分析。` : "");
   }
 
   /* ---------- 智能 vs 成本：同系列连线（推理强度曲线），前沿实心 / 被取代空心 ---------- */
@@ -450,7 +456,9 @@
 
   /* ---------- 按场景选：每个场景谁最强 ---------- */
   const SCENARIOS = [
-    ["💻 终端 / 编码智能体", "Terminal-Bench 4.0"], ["🔬 科学编程", "SciCode"], ["🧩 综合知识推理", "Humanity's Last Exam"],
+    ["💻 终端 / 编码智能体", "Terminal-Bench 4.1"], ["🧑‍💻 真实仓库编码", "FrontierCode-AA 2.0"],
+    ["🔬 科学智能体", "Terminal-Bench-Science 0.1"], ["🧩 综合知识推理", "HLE-Diamond"], ["⚛️ 物理推理", "CritPt v2 (Hard Subset)"],
+    ["🔬 科学编程（旧评测）", "SciCode"], ["🧩 知识推理（旧评测）", "Humanity's Last Exam"],
     ["📚 长文本理解", "AA-LCR v1.1"], ["📊 金融与会计", "Finance & Accounting"], ["🧭 战略与运营", "Strategy & Ops"],
     ["⚖️ 法律", "Legal"], ["🛠 工程", "Engineering"], ["📈 经济学", "Economics"], ["🩺 医疗健康", "Healthcare & Medical"],
     ["🤖 办公自动化", "AutomationBench-AA"], ["📄 文档理解", "GDP.pdf"],
@@ -469,8 +477,8 @@
     const fmt = (m, label) => m.metrics[label];
     const winners = new Set(rows.map((r) => r.c[0].slug));
     $("scen-hint").textContent = winners.size === 1
-      ? `${shortName(rows[0].c[0])} 在所有场景都是第一，且无需取舍。`
-      : `不同场景的冠军并不相同（共 ${winners.size} 位），按你的主要用途挑选。`;
+      ? `${shortName(rows[0].c[0])} 在这 ${rows.length} 项有可比数据的评测中分数最高；并非覆盖所有实际场景。`
+      : `这 ${rows.length} 项评测的最高分来自 ${winners.size} 个模型，可按主要用途进一步试用。`;
     const tbl = el("table", { class: "scen" }, el("thead", {}, el("tr", {}, el("th", {}, "场景"), el("th", {}, "🥇 第一"), el("th", {}, "🥈 第二"), el("th", {}, "领先"))));
     const tb = el("tbody");
     rows.forEach(({ title, label, c }) => {
@@ -485,9 +493,10 @@
 
   /* ---------- 指标对比：每个指标一张横向柱状图，好 → 差排序 ---------- */
   const TABS = [
-    ["core", "核心", [ "Intelligence Index", COST, "Output Speed", "Time to First Token", "End-to-End Response Time", "Time per Task"]],
+    ["core", "核心", [ "Intelligence Index", COST, "Time per Task", "Output Speed", "Time to First Answer Token", "Time to First Token", "End-to-End Response Time"]],
     ["cap", "场景能力", ["Finance & Accounting", "Strategy & Ops", "Legal", "Healthcare & Medical", "Engineering", "Economics"]],
     ["bench", "评测基准", ["AA-Briefcase v1.1", "GDPval-AA v2.1", "AutomationBench-AA", "Terminal-Bench 4.0", "SciCode", "Humanity's Last Exam", "GDP.pdf", "CritPt", "AA-Omniscience", "AA-LCR v1.1"]],
+    ["all", "全部数值指标", null],
     ["price", "价格与上下文", ["Input Price", "Output Price", "Cache Hit Price", "Cache Write Price", "Context Window"]],
     ["feat", "特性", null],
   ];
@@ -500,25 +509,27 @@
     const box = $("charts");
     const spec = TABS.find((t) => t[0] === activeTab);
     box.className = "charts" + (activeTab === "feat" ? " feat" : "");
-    if (!spec[2]) return box.replaceChildren(featureTable(ms));
-    const cards = spec[2].filter((l) => ms.some((m) => val(m, l) != null)).map((l) => barCard(l, ms, an));
+    if (activeTab === "feat") return box.replaceChildren(featureTable(ms));
+    const labels = activeTab === "all" ? metricRows().filter((r) => !M[r.label]?.text).map((r) => r.label)
+      : activeTab === "bench" && DATA.meta.methodology ? DATA.meta.methodology.evaluations.map((e) => e.label) : spec[2];
+    const cards = labels.filter((l) => ms.some((m) => val(m, l) != null)).map((l) => barCard(l, ms, an));
     box.replaceChildren(...(cards.length ? cards : [el("p", { class: "hint pad" }, "所选模型在此分类下暂无数据")]));
   }
 
   function barCard(label, ms, an) {
     const def = M[label] || {}, unit = unitOf(label);
     const items = ms.map((m) => ({ m, v: val(m, label) })).filter((x) => x.v != null)
-      .sort((a, b) => (def.dir === "low" ? a.v - b.v : b.v - a.v));
+      .sort((a, b) => (def.dir === "low" ? a.v - b.v : def.dir === "high" ? b.v - a.v : a.m.name.localeCompare(b.m.name)));
     const lo = Math.min(...items.map((x) => x.v)), hi = Math.max(...items.map((x) => x.v));
     const trunc = items.length >= 2 && lo > 0 && lo / hi > 0.6 && hi !== lo;
-    const base = trunc ? Math.max(0, lo - (hi - lo) * 0.6) : 0;
+    const base = trunc ? Math.max(0, lo - (hi - lo) * 0.6) : Math.min(0, lo);
     const bestV = def.dir === "low" ? lo : hi;
     const card = el("div", { class: "bc" },
       el("div", { class: "bc-h" }, el("b", {}, def.zh || label), unit ? el("span", { class: "u" }, unit) : null,
         el("span", { class: "dirt" }, def.dir === "low" ? "越低越好" : def.dir === "high" ? "越高越好" : "")));
     if (def.zh) card.append(el("div", { class: "bc-en" }, label));
     items.forEach(({ m, v }, i) => {
-      const best = items.length > 1 && v === bestV && hi !== lo;
+      const best = !!def.dir && items.length > 1 && v === bestV && hi !== lo;
       const pct = hi === base ? 100 : Math.max(3, ((v - base) / (hi - base)) * 100);
       const front = an.frontSet.has(m.slug);
       card.append(el("div", { class: "br" + (an.dom.has(m.slug) ? " dim" : "") },
@@ -533,11 +544,11 @@
   }
 
   function featureTable(ms) {
-    const cols = [["Context Window", "上下文"], ["License", "许可"], ["Input Modality", "输入模态"], ["Output Modality", "输出模态"], ["Providers", "API 提供商"]]
+    const cols = [["Context Window", "上下文"], ["License", "权重开放性"], ["Input Modality", "输入模态"], ["Output Modality", "输出模态"], ["Providers", "API 提供商"]]
       .filter(([l]) => ms.some((m) => m.metrics[l] != null));
     const t = el("table", { class: "feat-t" }, el("thead", {}, el("tr", {}, el("th", {}, "模型"), ...cols.map(([, z]) => el("th", {}, z)))));
     const tb = el("tbody");
-    ms.forEach((m) => tb.append(el("tr", {}, el("th", { title: m.name }, el("span", { class: "swatch", style: `background:${colorFor(m.slug)}` }), shortName(m)),
+    ms.forEach((m) => tb.append(el("tr", {}, el("th", { title: m.name }, el("span", { class: "swatch", style: `background:${colorFor(m.slug)}` }), el("a", { href: m.sourceUrl || `https://artificialanalysis.ai/models/${m.slug}`, target: "_blank", rel: "noopener noreferrer" }, shortName(m))),
       ...cols.map(([l]) => el("td", {}, (m.metrics[l] ?? "—").replace(/^Supports:\s*/, ""))))));
     t.append(tb);
     return t;
@@ -549,6 +560,9 @@
     const ms = sortedSelected();
     const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
     const lines = [["指标", "Metric", "Unit", ...ms.map((m) => m.name)].map(q).join(",")];
+    for (const [label, value] of [["评测协议", DATA.meta.methodology?.version || "未记录"], ["抓取时间", DATA.meta.fetchedAt], ["数据来源", DATA.meta.source]]) {
+      lines.push([label, "", "", ...ms.map(() => value)].map(q).join(","));
+    }
     for (const r of metricRows()) {
       const raws = ms.map((m) => m.metrics[r.label] ?? "");
       if (raws.every((x) => x === "")) continue;
@@ -571,7 +585,11 @@
   /* ------------------------------ 数据更新 ------------------------------ */
   function showInfo() {
     const d = new Date(DATA.meta.fetchedAt);
-    $("data-info").textContent = `${DATA.meta.modelCount} 个模型 · ${DATA.meta.detailedCount} 个含完整指标 · 数据更新于 ${d.toLocaleString("zh-CN", { hour12: false })}`;
+    $("data-info").textContent = `${DATA.meta.modelCount} 个模型 · ${DATA.meta.methodology?.version || "协议版本未记录"} · 更新于 ${d.toLocaleString("zh-CN", { hour12: false })}`;
+    const method = DATA.meta.methodology;
+    $("method-link").href = method?.url || "https://artificialanalysis.ai/methodology/intelligence-benchmarking";
+    $("method-summary").textContent = method ? `Artificial Analysis 智能指数 ${method.version} · ${method.evaluations.length} 项评测 · 评测单任务耗时单位见图表` : "旧快照未记录评测协议，建议更新后再进行比较。";
+    $("method-weights").replaceChildren(...(method?.evaluations || []).map((e) => el("span", {}, `${e.label} · ${e.weight}%`, el("small", {}, e.category))));
   }
   /** 应用新数据：保留已选模型（消失的自动移除），并标记新增模型 */
   function applyData(d, { announce = false } = {}) {

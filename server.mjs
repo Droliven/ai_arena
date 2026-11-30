@@ -12,6 +12,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { ROOT, scrape, writeData } from "./scripts/scraper.mjs";
+import { getDiscussions } from "./scripts/community.mjs";
 
 const PORT = Number(process.argv[2] || process.env.PORT || 5173);
 const AUTO_HOURS = Number(process.env.AUTO_REFRESH_HOURS ?? 6);
@@ -28,7 +29,7 @@ function startRefresh() {
   const emit = (event, data) => j.listeners.forEach((fn) => fn(event, data));
   j.promise = scrape({ onProgress: (p) => { j.last = p; emit("progress", p); } })
     .then(async (payload) => { await writeData(payload); emit("done", payload); return payload; })
-    .catch((e) => { emit("fail", { message: e.message }); })
+    .catch((e) => { emit("fail", { message: e.message }); console.error("更新失败：", e.message); return null; })
     .finally(() => { job = null; });
   job = j;
   return j;
@@ -42,6 +43,18 @@ async function readCache() {
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
   try {
+    if (url.pathname === "/api/discussions") {
+      const cache = JSON.parse(await readCache() || "{}");
+      const slug = url.searchParams.get("model");
+      const model = cache.models?.find((m) => (m.releaseSlug || m.slug) === slug);
+      res.setHeader("content-type", MIME[".json"]);
+      res.setHeader("cache-control", "no-store");
+      if (!model) { res.writeHead(400); return res.end(JSON.stringify({ error: "请选择当前榜单中的模型系列" })); }
+      try {
+        const query = model.name.replace(/\s*\([^)]*\)\s*$/, "");
+        return res.end(JSON.stringify(await getDiscussions(query)));
+      } catch (e) { res.writeHead(502); return res.end(JSON.stringify({ error: e.message })); }
+    }
     if (url.pathname === "/api/data") {
       const body = await readCache();
       res.writeHead(body ? 200 : 404, { "content-type": MIME[".json"], "cache-control": "no-store" });
@@ -80,7 +93,7 @@ server.listen(PORT, () => {
       const age = cache ? Date.now() - new Date(JSON.parse(cache).meta.fetchedAt).getTime() : Infinity;
       if (age > AUTO_HOURS * 3600e3) {
         console.log("数据已过期，后台自动更新 ...");
-        startRefresh().promise.then(() => console.log("自动更新完成"));
+        startRefresh().promise.then((payload) => { if (payload) console.log("自动更新完成"); });
       }
     };
     check();

@@ -33,7 +33,7 @@
         <input id="search" type="search" placeholder="搜索模型 / 厂商，例如 opus、gpt、qwen…" autocomplete="off" />
         <div class="side-filters">
           <select id="creator-filter" aria-label="按厂商筛选"></select>
-          <label class="chk"><input id="only-detail" type="checkbox" /> 仅含完整指标</label>
+          <label class="chk"><input id="only-detail" type="checkbox" /> 仅看有详情</label>
         </div>
         <div class="presets" id="presets"></div>
         <div class="side-count"><span id="side-count"></span></div>
@@ -44,6 +44,17 @@
 
     <!-- 右侧：对比结果 -->
     <main class="main">
+      <section class="panel reading-guide">
+        <div class="panel-head wrap"><h3>评测口径与社区视角</h3><a id="method-link" target="_blank" rel="noopener noreferrer">查看官方方法 ↗</a></div>
+        <p id="method-summary" class="guide-summary"></p>
+        <p class="guide-note">综合分主要反映英文任务上的表现。中文、创作体验和你的实际工作流需结合专项评测与试用判断；缺分表示没有数据，不等于零分。</p>
+        <details class="guide-details"><summary>展开评测权重与社区争议</summary>
+          <p class="hint">同一快照内比较；协议更新会改变分数与排名，不能直接与旧版本比较。</p>
+          <div id="method-weights" class="method-weights"></div>
+          <h3>社区对榜单的不同看法</h3>
+          <div id="community-context" class="community-context"></div>
+        </details>
+      </section>
       <section id="empty" class="empty">
         <div class="empty-emoji">👈</div>
         <h2>从左侧勾选想要对比的模型</h2>
@@ -75,6 +86,17 @@
           <div id="scenarios" class="scen-wrap"></div>
         </div>
 
+        <section class="panel" id="model-community" hidden>
+          <div class="panel-head wrap"><h3>社区讨论与使用体验</h3><span class="hint">用户观点 · 不计入榜单分数</span></div>
+          <div class="community-body">
+            <div class="community-controls"><label for="community-model">所选系列</label><select id="community-model"></select><button id="community-load" class="btn">加载近期讨论</button></div>
+            <div id="community-searches" class="community-searches"></div>
+            <p class="hint">讨论热度不代表质量；下面只摘录部分顶层评论，可能存在选择偏差、宣传或未经验证的说法。英文原文保留上下文入口，请结合原帖和实际任务判断。</p>
+            <p id="community-status" class="hint" role="status" aria-live="polite"></p>
+            <div id="community-stories" class="community-stories"></div>
+          </div>
+        </section>
+
         <div class="panel">
           <div class="panel-head wrap">
             <h3>指标对比</h3>
@@ -82,7 +104,7 @@
             <span class="hint legend">★ 该项最优 · ◆ 性价比前沿 · 柱按「好 → 差」排序</span>
           </div>
           <div id="charts" class="charts"></div>
-          <p class="foot">标记 <span class="tag">基础</span> 的模型仅有排行榜核心指标，其余指标站点未提供，因此不出现在对应图表里。</p>
+          <p class="foot">指标缺失的模型不参与该项排序；有详情的模型也可能缺少部分评测。星号仅表示当前所选模型中该项分数最优。</p>
         </div>
       </section>
     </main>
@@ -91,6 +113,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="data/models.js"></script>
+  <script src="js/community.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
