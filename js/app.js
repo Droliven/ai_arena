@@ -162,12 +162,14 @@
   let visibleFamilies = [];
   function buildList() {
     const q = $("search").value.trim().toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
     const cr = $("creator-filter").value;
     const onlyDetail = $("only-detail").checked;
     const list = MODELS.filter((m) => {
       if (cr && m.creator !== cr) return false;
       if (onlyDetail && !m.detailed) return false;
-      if (q && !(m.name + " " + m.creator).toLowerCase().includes(q)) return false;
+      const searchable = (m.name + " " + m.creator).toLowerCase();
+      if (!terms.every((term) => searchable.includes(term))) return false;
       return true;
     });
 
