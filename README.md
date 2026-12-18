@@ -1,50 +1,47 @@
 # AI Arena
 
-自由勾选大模型，对比 [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) 的智能指数、专项评测、评测任务成本、耗时、速度和上下文，同时查看社区讨论。纯 HTML / JS，运行时零第三方依赖，Node >=18。
+自由勾选任意多个大模型，对比 **[Arena AI 官方盲测榜单](https://arena.ai/leaderboard)** 与 **[Codex Radar 社区实时评分](https://codexradar.com/#community-vote)**，同时查看 Hacker News / Reddit 社区讨论。纯 HTML / JS，运行时零第三方依赖，Node >= 18。
 
 ## 使用
 
 ```bash
-npm start               # http://localhost:5173
-npm run update          # 抓取并核对最新数据
-npm test                # 解析、协议和社区来源回归检查
+npm start               # 启动本地服务 http://localhost:5173
+npm run update          # 从 Arena AI 官方数据集与 Codex Radar 抓取最新数据
+npm test                # 数据合并、口径校验与社区接口无联网回归测试
 ```
 
-页面右上角「更新数据」支持进度显示，并保留仍在榜单中的选择；新增档位标 `NEW`。服务每半小时检查快照年龄，超过 6 小时会后台更新。可用 `AUTO_REFRESH_HOURS=0 npm start` 关闭自动更新。
+页面右上角「更新数据」支持 SSE 进度显示，并保留仍在榜单中的选择；新增模型标记 `NEW`。服务每半小时检查快照年龄，超过 6 小时会后台自动更新（可用 `AUTO_REFRESH_HOURS=0 npm start` 关闭）。
 
-直接打开 `index.html` 也能浏览上次快照、导出 CSV 和打开社区搜索链接。加载社区原评论、更新榜单需启动本地服务。
+直接打开 `index.html` 也可浏览上次快照、导出 CSV 和打开社区搜索链接；在线更新榜单与加载 HN 原评论需启动本地服务。
 
-## 数据与评测口径
+## 数据来源与评测口径
 
-当前快照记录了 **Intelligence Index v5.0.2** 的版本及九项评测权重。页面展示抓取时间、官方方法链接和每项指标的单位；CSV 也包含版本、抓取时间和来源。综合分主要面向英文任务，不代表中文、创作或每种实际工作流的表现。单任务成本是评测任务的成本，不是会员订阅费。
+已全面移除 Artificial Analysis，改用以下两类公开数据源：
 
-- 从公开页面的 Next RSC JSON 读取模型目录与身份，不执行上游脚本，也不依赖固定列序号。
-- 当前 `/models/releases` 的公开目录包含历史系列，按上游 `isDeprecated` 排除已弃用系列；覆盖当前目录与排行榜全部档位，包括尚无智能分数的模型。
-- 当前对比地址为 `/models/comparisons/A-vs-B`。同系列的不同档位共用模型页链接，使用结构化数据的模型 ID 与 slug 区分，防止档位合并。
-- 对比表提供指标名称、数值与单位。目前 `Time per Task` 为 **Minutes**；首回答 token 延迟、首 token 延迟和端到端耗时分别保留。
-- 自动核对协议权重总计 100%、当前模型覆盖、档位身份、列数与单位。结构或协议无法识别、任何详情缺失时更新失败，保留原快照。不同协议的旧分数不会混入新数据。
-- 「有详情」表示读取到了对比页，不代表所有指标齐全。缺失值不补零，也不参与该项排序。全部数值指标标签会显示后续新增指标。
+1. **Arena AI 盲测榜单**（[arena.ai/leaderboard](https://arena.ai/leaderboard)）
+   - 网页端受 Cloudflare 校验保护，本工具直接从 Arena AI 官方维护的 Hugging Face 数据集 [`lmarena-ai/leaderboard-dataset`](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)（`split=latest`）经 Hugging Face Dataset Viewer 公开 JSON 接口同步。
+   - 覆盖 17 个官方分类与专项擂台：
+     - **文本总榜与细分**：Text Overall（含 95% 置信区间、总榜排名与对战票数）、Style Control（去除回答长度与排版风格偏置）、Hard Prompts、Coding、Math、Creative Writing、Instruction Following、Chinese、English、Multi-Turn、Longer Query、Expert。
+     - **专项擂台**：WebDev、Vision、Search、Document、Agent（真实任务得分、中位单任务成本 P50、中位输出 Token P50）。
+   - 自动计算 **Style Delta（Style Control − Text Overall）**，直观区分依赖排版/长度加分的模型与去偏置后更强的模型；同时通过 **95% 置信区间排位图** 与区间重叠检测判断领先是否统计显著。
 
-前沿分析仅比较所选模型的智能分数与评测成本；对数成本图只包含正成本。最高分 × 0.9 是筛选门槛，不表示实际能力比例。开放权重不一定代表符合某个开源许可。
+2. **Codex Radar 社区投票**（[codexradar.com/#community-vote](https://codexradar.com/#community-vote)）
+   - 直接读取公开评分接口 `https://codexradar.com/api/model-ratings`，获取近 **7 天**与近 **24 小时**的 1–10 分社区实测均分、投票数，以及近 **14 天每日评分趋势**。
+   - 通过规范化模型名与推理档位（`ultra` / `max` / `xhigh` / `high` / `medium` / `low`），自动将 Codex Radar 评分合并到对应的 Arena AI 模型条目（标记「双源」）；尚未进入 Arena 榜单的档位也会保留为可选条目（标记「投票」）。
+   - 对近 7 天不足 5 票的模型显式标注小样本提示，避免把偶然波动误读为长期趋势。
 
-## 社区视角
+3. **社区讨论（Hacker News / Reddit）**
+   - 点击「加载近期讨论」，经公开的 [HN Search API](https://hn.algolia.com/api) 搜索近一年标题相关的最多 4 个帖子及每帖最多 2 条顶层评论纯文本摘录；服务缓存 15 分钟，热度不计入任何榜单分数。
 
-页面提供两种内容：
-
-1. **榜单方法的历史讨论**：人工核对的 Hacker News 与 r/LocalLLaMA 原帖，展示权重、误差、实际体验及不同解释。注明涉及的历史协议和核对日期。社区的偏袒指控不会被当作已证实事实。
-2. **所选模型的近期讨论**：点击「加载近期讨论」，经公开的 [HN Search API](https://hn.algolia.com/api) 搜索近一年标题相关的最多四个帖子，展示日期、热度、原帖链接及每帖最多两条顶层评论的纯文本摘录。保留英文原文，评论超过 500 字符截断；可点入原评论查看上下文。服务缓存 15 分钟，最多 100 个搜索词；失败会显示错误，不伪装成没有讨论。Reddit 提供搜索入口，未自动抓取其评论。
-
-讨论按系列检索，可能来自不同推理档位、客户端或服务商。标题相关性不保证内容就是评测或可靠体验，少量评论也不能代表社区共识。热度是索引快照，**不计入榜单分数**。
-
-## 结构
+## 目录结构
 
 ```text
-index.html  css/style.css  js/app.js      模型对比与评测口径
-js/community.js                         社区视图、历史讨论与搜索入口
-server.mjs                              静态服务、榜单 SSE 更新、社区接口
-scripts/scraper.mjs                      公开页面解析、校验与快照写入
-scripts/community.mjs                    HN 搜索、评论摘录、超时与缓存
-scripts/fetch-data.mjs                   命令行更新入口
+index.html  css/style.css  js/app.js    模型对比、散点图、95% CI 排位与 14 天趋势
+js/community.js                         口径说明、HN 讨论与搜索入口
+server.mjs                              静态服务、SSE 榜单更新、社区接口
+scripts/scraper.mjs                     Arena AI 官方数据集 + Codex Radar 抓取与合并
+scripts/community.mjs                   HN 搜索、评论摘录、超时与缓存
+scripts/fetch-data.mjs                  命令行更新入口
 data/models.{js,json}                   同一数据的离线与服务端快照
-tests/                                  无联网回归检查与来源节选
+tests/                                  无联网回归测试
 ```

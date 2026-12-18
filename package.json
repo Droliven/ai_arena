@@ -1,7 +1,7 @@
 {
   "name": "ai-arena",
-  "version": "2.0.0",
-  "description": "自由勾选任意多个大模型，对比 Artificial Analysis 上的各项指标",
+  "version": "3.0.0",
+  "description": "自由勾选任意多个大模型，对比 Arena AI 官方盲测榜单与 Codex Radar 社区实时评分",
   "type": "module",
   "scripts": {
     "start": "node server.mjs",

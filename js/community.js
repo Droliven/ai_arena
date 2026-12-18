@@ -13,10 +13,10 @@
   let request = 0, controller;
   const memory = new Map();
   const summaries = [
-    { title: "v5 的权重、误差和覆盖范围", source: "Hacker News · 关于 v5 的讨论", url: "https://news.ycombinator.com/item?id=50268868",
-      body: "有评论质疑加权总分对权重和测量误差的敏感性，也有人提醒模型缺分可能只是尚未完成评测。讨论涉及的缺分状态可能已经变化，应核对当前数据。" },
-    { title: "榜单分数与实际任务是否一致", source: "Reddit · r/LocalLLaMA · 关于 v4.1.1 的历史讨论", url: "https://www.reddit.com/r/LocalLLaMA/comments/1vhoyw1/my_issue_with_artificial_analysiss_intelligence/",
-      body: "部分用户认为总分与自己的编码体验不一致；另有用户指出，修改评测后排名变化并不能证明偏袒。实际体验还受任务、提示词、推理档位和部署方式影响。" },
+    { title: "Arena AI：盲测偏好、样式控制与 95% 置信区间", source: "Arena AI (lmarena-ai/leaderboard-dataset)", url: "https://arena.ai/leaderboard",
+      body: "Arena AI 通过匿名双盲人类投票计算 Bradley-Terry Elo。普通总榜容易偏向回复更长、排版更工整的模型；切换或对照「样式控制（Style Control）」可剥离长度与格式偏置。同时需关注 95% 置信区间——区间重叠说明两模型差距尚未达到统计显著。" },
+    { title: "Codex Radar：开发者日常体感与波动监测", source: "Codex Radar · #community-vote", url: "https://codexradar.com/#community-vote",
+      body: "Codex Radar 收集开发者对编码与推理档位的 1–10 分实时体感打分，并保留近 14 天趋势，适合观察日常使用体验或模型状态波动。但社区投票属于自愿抽样，部分档位近 7 天或 24 小时票数较少时方差较大，应结合票数与 Arena 盲测交叉判断。" },
   ];
   const context = $("community-context");
   summaries.forEach((s) => {
@@ -24,7 +24,7 @@
     card.append(link(s.title, s.url), node("p", "hint", s.source), node("p", "", s.body));
     context.append(card);
   });
-  context.append(node("p", "hint", "以上为原帖观点概述，核对于 2026-11-29；不是对偏袒或操纵指控的事实认定。历史帖的评测版本与当前榜单不同。"));
+  context.append(node("p", "hint", "以上说明用于辅助理解两类数据源的统计口径与局限；实际选型仍建议结合自己的任务与提示词实测。"));
 
   function searches() {
     const query = $("community-model").selectedOptions[0]?.textContent || "";

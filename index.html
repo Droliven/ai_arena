@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Arena · 大模型多维对比</title>
-  <meta name="description" content="自由勾选任意多个大模型，一键对比智能、成本、速度、延迟等全部指标。数据来源：Artificial Analysis。" />
+  <title>AI Arena · Arena 盲测榜单与 Codex 社区实测</title>
+  <meta name="description" content="对比 Arena AI 官方盲测 Elo（含 95% 置信区间与样式控制）与 Codex Radar 社区实时投票及 14 天趋势。" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -17,52 +17,100 @@
         <p id="data-info" class="sub"></p>
       </div>
     </div>
+
+    <nav class="view-switch" aria-label="主视图切换">
+      <button id="nav-arena" class="vbtn on" data-view="arena">🏆 Arena 盲测</button>
+      <button id="nav-codex" class="vbtn" data-view="codex">🗳 Codex 社区投票</button>
+    </nav>
+
     <div class="top-actions">
-      <button id="btn-refresh" class="btn btn-primary" title="从 Artificial Analysis 实时抓取最新模型与指标">🔄 更新数据</button>
-      <button id="btn-share" class="btn">🔗 复制分享链接</button>
-      <button id="btn-csv" class="btn">⬇ 导出 CSV</button>
-      <button id="btn-clear" class="btn btn-ghost">清空</button>
+      <button id="btn-guide" class="btn btn-ghost" title="查看数据来源与评测口径">ℹ️ 口径</button>
+      <button id="btn-refresh" class="btn btn-primary" title="从 Arena AI 官方数据集与 Codex Radar 实时抓取最新数据">🔄 更新</button>
+      <button id="btn-share" class="btn" title="复制当前对比分享链接">🔗 分享</button>
+      <button id="btn-csv" class="btn" title="导出当前所选模型对比 CSV">⬇ CSV</button>
     </div>
   </header>
   <div id="progress" class="progress" hidden><div class="progress-bar"></div><span class="progress-msg"></span></div>
 
-  <div class="layout">
-    <!-- 左侧：模型选择 -->
+  <!-- 可折叠口径说明条（默认隐藏，不占首屏空间） -->
+  <section id="guide-panel" class="guide-drawer" hidden>
+    <div class="guide-inner">
+      <div class="guide-top">
+        <strong id="method-summary"></strong>
+        <div class="source-links">
+          <a href="https://arena.ai/leaderboard" target="_blank" rel="noopener noreferrer">Arena AI 榜单 ↗</a>
+          <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">官方数据集 ↗</a>
+          <a href="https://codexradar.com/#community-vote" target="_blank" rel="noopener noreferrer">Codex Radar 社区投票 ↗</a>
+          <button id="btn-guide-close" class="btn btn-ghost btn-sm">收起</button>
+        </div>
+      </div>
+      <p class="guide-note">
+        <strong>Arena AI</strong> 基于匿名双盲人类偏好计算 Bradley-Terry Elo，提供 95% 置信区间（区间重叠说明差距尚未达到统计显著）与 <strong>Style Control</strong>（去除回答长度与排版风格偏置）；
+        <strong>Codex Radar</strong> 汇聚开发者对编码/推理档位的 1–10 分日常体感投票（7 天 / 24 小时及 14 天趋势），票数较少时仅供参考。
+      </p>
+      <div id="method-boards" class="method-weights"></div>
+      <div id="community-context" class="community-context"></div>
+    </div>
+  </section>
+
+  <!-- ================= 视图 1：Arena 盲测榜单 & 对比 ================= -->
+  <div id="view-arena" class="layout">
     <aside id="sidebar" class="sidebar">
       <div class="side-head">
-        <input id="search" type="search" placeholder="搜索模型 / 厂商，例如 opus、gpt、qwen…" autocomplete="off" />
+        <input id="search" type="search" placeholder="搜索模型 / 厂商，例如 gpt、gemini、claude…" autocomplete="off" />
         <div class="side-filters">
+          <select id="arena-board" aria-label="切换榜单标尺"></select>
           <select id="creator-filter" aria-label="按厂商筛选"></select>
-          <label class="chk"><input id="only-detail" type="checkbox" /> 仅看有详情</label>
         </div>
         <div class="presets" id="presets"></div>
-        <div class="side-count"><span id="side-count"></span></div>
+        <div class="side-count">
+          <span id="side-count"></span>
+          <button id="btn-clear" class="link-btn" hidden>清空已选</button>
+        </div>
       </div>
       <div id="model-list" class="model-list"></div>
     </aside>
     <div id="scrim" class="scrim"></div>
 
-    <!-- 右侧：对比结果 -->
     <main class="main">
-      <section class="panel reading-guide">
-        <div class="panel-head wrap"><h3>评测口径与社区视角</h3><a id="method-link" target="_blank" rel="noopener noreferrer">查看官方方法 ↗</a></div>
-        <p id="method-summary" class="guide-summary"></p>
-        <p class="guide-note">综合分主要反映英文任务上的表现。中文、创作体验和你的实际工作流需结合专项评测与试用判断；缺分表示没有数据，不等于零分。</p>
-        <details class="guide-details"><summary>展开评测权重与社区争议</summary>
-          <p class="hint">同一快照内比较；协议更新会改变分数与排名，不能直接与旧版本比较。</p>
-          <div id="method-weights" class="method-weights"></div>
-          <h3>社区对榜单的不同看法</h3>
-          <div id="community-context" class="community-context"></div>
-        </details>
-      </section>
-      <section id="empty" class="empty">
-        <div class="empty-emoji">👈</div>
-        <h2>从左侧勾选想要对比的模型</h2>
-        <p>可任意多选，支持不同厂商、不同推理强度（max / high / low …）混合对比。<br />也可以点击上方的快捷预设快速开始。</p>
+      <!-- 未选模型时：直接展示 Arena 交互式排行榜 -->
+      <section id="arena-browse">
+        <div class="panel">
+          <div class="panel-head wrap">
+            <div>
+              <h3 id="lb-title">Arena 文本总榜</h3>
+              <p id="lb-sub" class="hint"></p>
+            </div>
+            <div id="lb-board-pills" class="tabs"></div>
+          </div>
+          <div class="lb-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th class="col-chk">对比</th>
+                  <th class="col-rk">#</th>
+                  <th>模型</th>
+                  <th>厂商</th>
+                  <th class="num" id="lb-score-head">代码榜 (95% CI)</th>
+                  <th class="num">WebDev</th>
+                  <th class="num">Agent</th>
+                  <th class="num">文本总榜</th>
+                  <th class="num">Codex 7d</th>
+                </tr>
+              </thead>
+              <tbody id="lb-body"></tbody>
+            </table>
+          </div>
+          <div class="lb-foot" id="lb-foot"></div>
+        </div>
       </section>
 
+      <!-- 选中模型后：多维对比仪表板 -->
       <section id="result" hidden>
-        <div id="chips" class="chips"></div>
+        <div class="compare-bar">
+          <button id="btn-back-lb" class="btn btn-sm">← 返回总榜</button>
+          <div id="chips" class="chips"></div>
+        </div>
 
         <div id="cards" class="cards"></div>
         <p id="insight" class="insight"></p>
@@ -70,45 +118,110 @@
         <div class="grid2">
           <div class="panel">
             <div class="panel-head wrap">
-              <h3>智能 vs. 成本</h3>
-              <span class="hint">同色系 = 同一系列；连线 = 推理强度由低到高；实心 = 性价比前沿，空心 = 被取代</span>
+              <h3 id="ci-title">95% 置信区间排位</h3>
+              <div id="ci-tabs" class="tabs"></div>
             </div>
-            <div id="scatter" class="scatter"></div>
+            <p class="sub-hint">误差棒重叠 = 统计上难以明确分出胜负</p>
+            <div id="ci-chart" class="ci-wrap"></div>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3>性价比阶梯</h3><span class="hint">多花钱换来多少提升</span></div>
-            <div id="ladder" class="ladder-wrap"></div>
+            <div class="panel-head wrap">
+              <h3 id="scatter-title">总榜 vs 样式控制</h3>
+              <div id="scatter-tabs" class="tabs"></div>
+            </div>
+            <p id="scatter-hint" class="sub-hint"></p>
+            <div id="scatter" class="scatter"></div>
           </div>
         </div>
 
         <div class="panel" id="scen-panel">
-          <div class="panel-head wrap"><h3>按场景选</h3><span id="scen-hint" class="hint"></span></div>
+          <div class="panel-head wrap">
+            <h3>按场景选</h3>
+            <span id="scen-hint" class="hint"></span>
+          </div>
           <div id="scenarios" class="scen-wrap"></div>
         </div>
-
-        <section class="panel" id="model-community" hidden>
-          <div class="panel-head wrap"><h3>社区讨论与使用体验</h3><span class="hint">用户观点 · 不计入榜单分数</span></div>
-          <div class="community-body">
-            <div class="community-controls"><label for="community-model">所选系列</label><select id="community-model"></select><button id="community-load" class="btn">加载近期讨论</button></div>
-            <div id="community-searches" class="community-searches"></div>
-            <p class="hint">讨论热度不代表质量；下面只摘录部分顶层评论，可能存在选择偏差、宣传或未经验证的说法。英文原文保留上下文入口，请结合原帖和实际任务判断。</p>
-            <p id="community-status" class="hint" role="status" aria-live="polite"></p>
-            <div id="community-stories" class="community-stories"></div>
-          </div>
-        </section>
 
         <div class="panel">
           <div class="panel-head wrap">
             <h3>指标对比</h3>
             <div id="tabs" class="tabs"></div>
-            <span class="hint legend">★ 该项最优 · ◆ 性价比前沿 · 柱按「好 → 差」排序</span>
+            <span class="hint legend">★ 该项最优 · 按「好 → 差」排序</span>
           </div>
           <div id="charts" class="charts"></div>
-          <p class="foot">指标缺失的模型不参与该项排序；有详情的模型也可能缺少部分评测。星号仅表示当前所选模型中该项分数最优。</p>
+          <p class="foot">指标缺失的模型不参与该项排序；Arena Elo 附带 ±95% CI，Codex 评分附带票数。</p>
         </div>
+
+        <details class="panel community-collapse" id="model-community" hidden>
+          <summary class="panel-head wrap">
+            <h3>社区讨论与使用体验（Hacker News / Reddit）</h3>
+            <span class="hint">点击展开 · 用户原帖不计入榜单分数</span>
+          </summary>
+          <div class="community-body">
+            <div class="community-controls">
+              <label for="community-model">所选系列</label>
+              <select id="community-model"></select>
+              <button id="community-load" class="btn">加载近期讨论</button>
+            </div>
+            <div id="community-searches" class="community-searches"></div>
+            <p class="hint">讨论热度不代表质量；下面仅摘录部分顶层评论，请结合原帖与实际任务判断。</p>
+            <p id="community-status" class="hint" role="status" aria-live="polite"></p>
+            <div id="community-stories" class="community-stories"></div>
+          </div>
+        </details>
       </section>
     </main>
   </div>
+
+  <!-- ================= 视图 2：Codex Radar 社区实时投票 ================= -->
+  <main id="view-codex" class="codex-page" hidden>
+    <div class="codex-container">
+      <div class="panel">
+        <div class="panel-head wrap">
+          <div>
+            <h3>Codex Radar 社区实时评分 & 14 天趋势</h3>
+            <p id="codex-page-sub" class="hint"></p>
+          </div>
+          <div class="codex-tools">
+            <input id="codex-search" type="search" placeholder="筛选模型 / 档位，例如 6.2、sol、max…" autocomplete="off" />
+            <select id="codex-sort" aria-label="排序方式">
+              <option value="votes">按 7 天票数排序</option>
+              <option value="rating">按 7 天均分排序</option>
+              <option value="group">按模型系列分组</option>
+            </select>
+            <label class="chk"><input id="codex-hide-zero" type="checkbox" checked /> 隐藏 0 票档位</label>
+            <a class="btn btn-sm" href="https://codexradar.com/#community-vote" target="_blank" rel="noopener noreferrer">去原站投票 ↗</a>
+          </div>
+        </div>
+        <div class="codex-presets" id="codex-presets"></div>
+        <div id="codex-trend" class="scatter"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head wrap">
+          <h3>社区投票明细</h3>
+          <span id="codex-count" class="hint"></span>
+        </div>
+        <div class="lb-wrap">
+          <table class="lb-table codex-tbl">
+            <thead>
+              <tr>
+                <th class="col-chk">趋势</th>
+                <th>模型 / 推理档位</th>
+                <th>7 天均分（1–10）</th>
+                <th class="num">7 天票数</th>
+                <th class="num">24 小时均分</th>
+                <th class="num">24 小时票数</th>
+                <th class="num">14 天波动</th>
+                <th class="num">Arena Text Elo</th>
+              </tr>
+            </thead>
+            <tbody id="codex-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
 
   <div id="toast" class="toast"></div>
 

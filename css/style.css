@@ -58,7 +58,20 @@ button, input, select { font: inherit; color: inherit; }
 .brand .logo { font-size: 26px; }
 .brand h1 { font-size: 17px; letter-spacing: 0.2px; }
 .sub { font-size: 12px; color: var(--muted); }
-.top-actions { margin-left: auto; display: flex; gap: 8px; }
+.top-actions { display: flex; gap: 6px; align-items: center; }
+.view-switch {
+  display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--border); margin-left: auto; margin-right: 10px;
+}
+.vbtn {
+  border: 0; background: transparent; padding: 5px 14px; border-radius: 7px;
+  cursor: pointer; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap;
+}
+.vbtn:hover { color: var(--text); }
+.vbtn.on { background: var(--panel); color: var(--accent); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); font-weight: 600; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.link-btn { border: 0; background: transparent; color: var(--accent); cursor: pointer; font-size: 12px; padding: 0; }
+.link-btn:hover { text-decoration: underline; }
 .btn {
   border: 1px solid var(--border); background: var(--panel);
   padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
@@ -80,9 +93,10 @@ button, input, select { font: inherit; color: inherit; }
   border: 1px solid var(--border); background: var(--bg); outline: none;
 }
 #search:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.side-filters { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-select { border: 1px solid var(--border); background: var(--bg); border-radius: 8px; padding: 5px 8px; outline: none; }
-#creator-filter { flex: 1 1 140px; min-width: 0; }
+.side-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: center; }
+select { border: 1px solid var(--border); background: var(--bg); border-radius: 8px; padding: 5px 8px; outline: none; min-width: 0; width: 100%; }
+.side-count { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
 .chk { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; font-size: 13px; white-space: nowrap; }
 .chk input { accent-color: var(--accent); }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -91,7 +105,6 @@ select { border: 1px solid var(--border); background: var(--bg); border-radius: 
   padding: 2px 10px; font-size: 12px; cursor: pointer; color: var(--muted);
 }
 .preset:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-.side-count { font-size: 12px; color: var(--muted); }
 
 .model-list { overflow: auto; flex: 1 1 auto; padding: 4px 6px 24px; }
 details.creator { margin: 2px 0; }
@@ -300,7 +313,7 @@ table.scen { width: 100%; border-collapse: collapse; font-size: 13px; }
 .br.dim .nm { color: var(--muted); }
 .br .tr { height: 14px; background: color-mix(in srgb, var(--border) 55%, transparent); border-radius: 4px; overflow: hidden; }
 .br .fill { display: block; height: 100%; border-radius: 4px; transition: width .25s; }
-.br .vl { min-width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
+.br .vl { min-width: 82px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .br .vl.best { color: var(--best); font-weight: 700; }
 .bc-note { margin-top: 6px; font-size: 11px; color: var(--muted); }
 
@@ -312,7 +325,76 @@ table.scen { width: 100%; border-collapse: collapse; font-size: 13px; }
 
 /* 评测口径与原始社区讨论 */
 a { color: var(--accent); text-underline-offset: 3px; }
-.reading-guide .panel-head a { font-size: 12px; margin-left: auto; }
+.reading-guide .panel-head a { font-size: 12px; }
+.source-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+.sub-hint { padding: 8px 16px 0; font-size: 12px; color: var(--muted); }
+
+/* 来源标签 */
+.src-badge { font-size: 10px; border-radius: 4px; padding: 0 4px; white-space: nowrap; flex: 0 0 auto; }
+.src-badge.both { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.src-badge.codex { background: var(--best-bg); color: var(--best); border: 1px solid color-mix(in srgb, var(--best) 30%, transparent); }
+
+/* 95% 置信区间排位图 */
+.ci-wrap { padding: 14px 16px 16px; }
+.ci-list { display: grid; gap: 12px; }
+.ci-row { display: grid; grid-template-columns: minmax(150px, 210px) 1fr auto; align-items: center; gap: 12px; font-size: 12px; }
+.ci-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ci-name .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.tie-tag { font-size: 10px; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: middle; }
+.ci-track { position: relative; height: 18px; background: color-mix(in srgb, var(--border) 35%, transparent); border-radius: 999px; }
+.ci-bar { position: absolute; top: 6px; height: 6px; border-radius: 999px; opacity: 0.45; }
+.ci-dot { position: absolute; top: 4px; width: 10px; height: 10px; border-radius: 50%; transform: translateX(-50%); border: 1.5px solid var(--panel); }
+.ci-val { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; min-width: 90px; font-weight: 600; }
+.ci-val small { font-weight: 400; color: var(--muted); }
+
+/* 折叠口径抽屉 */
+.guide-drawer {
+  background: var(--panel); border-bottom: 1px solid var(--border);
+  flex: 0 0 auto; max-height: 55vh; overflow: auto;
+}
+.guide-inner { max-width: 1280px; margin: 0 auto; padding: 14px 20px 16px; display: grid; gap: 10px; }
+.guide-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.guide-drawer .guide-note { padding: 0; }
+
+/* 交互式总榜与 Codex 投票页 */
+.compare-bar { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.compare-bar .chips { margin-bottom: 0; flex: 1; }
+.lb-wrap { overflow-x: auto; }
+.lb-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lb-table th, .lb-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.lb-table thead th { font-size: 12px; color: var(--muted); font-weight: 500; background: var(--bg); }
+.lb-table tbody tr { cursor: pointer; }
+.lb-table tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 50%, var(--panel)); }
+.lb-table tbody tr.on { background: var(--accent-soft); }
+.lb-table .col-chk { width: 42px; text-align: center; }
+.lb-table .col-rk { width: 44px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lb-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.lb-table .ci-sub { color: var(--muted); font-size: 11px; margin-left: 4px; font-weight: 400; }
+.lb-table .pos { color: var(--best); }
+.lb-table .neg { color: var(--worst); }
+.lb-table .na { color: var(--muted); }
+.lb-foot { padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+.codex-page { flex: 1 1 auto; overflow: auto; padding: 18px 22px 40px; }
+.codex-container { max-width: 1240px; margin: 0 auto; }
+.codex-tools { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.codex-tools input[type="search"] { padding: 5px 10px; border: 1px solid var(--border); background: var(--bg); border-radius: 8px; width: 210px; outline: none; }
+.codex-tools select { width: auto; }
+.codex-presets { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 2px; }
+.rate-bar { display: inline-flex; align-items: center; gap: 8px; min-width: 150px; }
+.rate-track { width: 80px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--border) 60%, transparent); overflow: hidden; display: inline-block; }
+.rate-fill { display: block; height: 100%; border-radius: 4px; }
+.group-row td { background: var(--bg); font-weight: 600; font-size: 12px; color: var(--muted); cursor: default !important; }
+.community-collapse > summary { list-style: none; cursor: pointer; }
+.community-collapse > summary::-webkit-details-marker { display: none; }
+.community-collapse > summary::before { content: "▸"; color: var(--muted); font-size: 12px; margin-right: -4px; }
+.community-collapse[open] > summary::before { content: "▾"; }
+
+@media (max-width: 900px) {
+  .view-switch { margin-left: 0; margin-right: 0; }
+  .topbar { flex-wrap: wrap; gap: 8px; }
+  .top-actions { margin-left: auto; }
+}
 .guide-summary { padding: 12px 16px 4px; font-weight: 600; }
 .guide-note { padding: 0 16px 12px; color: var(--muted); font-size: 13px; }
 .guide-details { padding: 0 16px 14px; }
